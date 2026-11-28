@@ -48,7 +48,7 @@ export class LandingComponent {
       requirement: 'Guardián inicial de bienvenida',
       unlocked: true,
       tag: 'Activo',
-      color: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+      color: 'border-emerald-200 bg-emerald-50 text-emerald-700'
     },
     {
       id: 'g2',
@@ -59,7 +59,7 @@ export class LandingComponent {
       requirement: 'Supera 10 sesiones "Cómete la Rana"',
       unlocked: true,
       tag: 'Desbloqueado',
-      color: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
+      color: 'border-blue-200 bg-blue-50 text-blue-700'
     },
     {
       id: 'g3',
@@ -71,7 +71,7 @@ export class LandingComponent {
       unlocked: false,
       progress: '14/21 días',
       tag: 'En progreso',
-      color: 'border-amber-500/40 bg-amber-500/10 text-amber-300'
+      color: 'border-amber-200 bg-amber-50 text-amber-800'
     },
     {
       id: 'g4',
@@ -83,7 +83,7 @@ export class LandingComponent {
       unlocked: false,
       progress: '7/10 raids',
       tag: 'En progreso',
-      color: 'border-purple-500/40 bg-purple-500/10 text-purple-300'
+      color: 'border-purple-200 bg-purple-50 text-purple-700'
     },
     {
       id: 'g5',
@@ -94,7 +94,7 @@ export class LandingComponent {
       requirement: '50 bloques de trabajo profundo cumplidos',
       unlocked: false,
       tag: 'Bloqueado',
-      color: 'border-slate-700 bg-slate-900/50 text-slate-400'
+      color: 'border-slate-200 bg-slate-100 text-slate-600'
     },
     {
       id: 'g6',
@@ -105,7 +105,7 @@ export class LandingComponent {
       requirement: '100 horas acumuladas en modo Zen estricto',
       unlocked: false,
       tag: 'Bloqueado',
-      color: 'border-slate-700 bg-slate-900/50 text-slate-400'
+      color: 'border-slate-200 bg-slate-100 text-slate-600'
     },
     {
       id: 'g7',
@@ -116,7 +116,7 @@ export class LandingComponent {
       requirement: 'Ingreso al Salón de la Fama Anual',
       unlocked: false,
       tag: 'Legendario',
-      color: 'border-rose-500/40 bg-rose-500/10 text-rose-300'
+      color: 'border-rose-200 bg-rose-50 text-rose-700'
     }
   ];
 
@@ -127,7 +127,7 @@ export class LandingComponent {
       category: 'Arsenal Heroico',
       icon: '👑',
       desc: 'Protege tu impulso psicológico. Si caes en racha, renaces sin pagar dinero real mediante tus fichas de disciplina ganadas.',
-      glow: 'shadow-amber-500/15 border-amber-500/40 text-amber-300'
+      glow: 'shadow-sm border-amber-200 bg-amber-50/50 text-amber-800'
     },
     {
       id: 'b2',
@@ -135,7 +135,7 @@ export class LandingComponent {
       category: 'Multiplicador',
       icon: '🧤',
       desc: 'Despierta un aura luminosa en tus sesiones de madrugada y primeras horas. +15% de Pro Coins en bloques de 6:00 a 9:00 AM.',
-      glow: 'shadow-cyan-500/15 border-cyan-500/40 text-cyan-300'
+      glow: 'shadow-sm border-blue-200 bg-blue-50/50 text-blue-800'
     },
     {
       id: 'b3',
@@ -143,7 +143,7 @@ export class LandingComponent {
       category: 'Blindaje Ético',
       icon: '🛡️',
       desc: 'Descanso legítimo sin culpa. Convalida fines de semana o emergencias sin penalización si completaste tu compromiso de 5 días.',
-      glow: 'shadow-emerald-500/15 border-emerald-500/40 text-emerald-300'
+      glow: 'shadow-sm border-emerald-200 bg-emerald-50/50 text-emerald-800'
     },
     {
       id: 'b4',
@@ -151,7 +151,7 @@ export class LandingComponent {
       category: 'Insignia de Raid',
       icon: '⚔️',
       desc: 'Concedida únicamente a quienes asestaron golpes en la fase crítica (<20% HP) del Dragón de la Desidia semanal.',
-      glow: 'shadow-purple-500/15 border-purple-500/40 text-purple-300'
+      glow: 'shadow-sm border-purple-200 bg-purple-50/50 text-purple-800'
     }
   ];
 
@@ -163,7 +163,7 @@ export class LandingComponent {
       icon: '🎯',
       desc: 'Arena libre de dispersión. Domina el Pomodoro extendido, la Regla de los 5 Minutos y Cómete la Rana con audio Zen continuo.',
       badge: 'Bucle Nuclear',
-      color: 'from-cyan-500/20 to-blue-500/10 border-cyan-500/40 text-cyan-300'
+      color: 'border-blue-200 bg-blue-50 text-blue-700'
     },
     {
       id: 'p2',
@@ -172,7 +172,7 @@ export class LandingComponent {
       icon: '📋',
       desc: 'Gestión sin estrés: Tareas de alta prioridad, Hábitos con hora fija convalidados por sesiones cumplidas y Planificación semanal.',
       badge: 'Mente como Agua',
-      color: 'from-teal-500/20 to-emerald-500/10 border-teal-500/40 text-teal-300'
+      color: 'border-emerald-200 bg-emerald-50 text-emerald-700'
     },
     {
       id: 'p3',
@@ -181,7 +181,7 @@ export class LandingComponent {
       icon: '👥',
       desc: 'Raid contra el Jefe Semanal compartido en vivo, Podio de Honor de los lunes y Temporadas temáticas de disciplina.',
       badge: 'Cooperación RPG',
-      color: 'from-purple-500/20 to-violet-500/10 border-purple-500/40 text-purple-300'
+      color: 'border-purple-200 bg-purple-50 text-purple-700'
     },
     {
       id: 'p4',
@@ -190,7 +190,7 @@ export class LandingComponent {
       icon: '📊',
       desc: 'Telemetría transparente: Mapa de calor de consistencia estilo GitHub, picos de productividad y bitácora de sesiones pasadas.',
       badge: 'Analítica',
-      color: 'from-emerald-500/20 to-teal-500/10 border-emerald-500/40 text-emerald-300'
+      color: 'border-teal-200 bg-teal-50 text-teal-700'
     },
     {
       id: 'p5',
@@ -199,7 +199,7 @@ export class LandingComponent {
       icon: '🛡️',
       desc: 'Despierta a los Guardianes de las 7 Virtudes Maestras. Mérito innegociable que se forja únicamente con esfuerzo verificado.',
       badge: 'Identidad & Virtudes',
-      color: 'from-amber-500/20 to-yellow-500/10 border-amber-500/40 text-amber-300'
+      color: 'border-amber-200 bg-amber-50 text-amber-800'
     },
     {
       id: 'p6',
@@ -208,7 +208,7 @@ export class LandingComponent {
       icon: '🪙',
       desc: 'Canjea Pro Coins ganadas por foco real en cronómetros visuales únicos (Reloj de Arena, Llama, Fases Lunares) y paisajes sonoros.',
       badge: 'Economía Ética',
-      color: 'from-orange-500/20 to-amber-500/10 border-orange-500/40 text-orange-300'
+      color: 'border-orange-200 bg-orange-50 text-orange-700'
     },
     {
       id: 'p7',
@@ -217,7 +217,7 @@ export class LandingComponent {
       icon: '⚙️',
       desc: 'Personalización de duraciones, campana armónica tibetana, Screen Wake Lock y privacidad total de cuenta.',
       badge: 'Control Total',
-      color: 'from-slate-400/20 to-cyan-950/20 border-slate-600/40 text-slate-300'
+      color: 'border-slate-300 bg-slate-100 text-slate-700'
     }
   ];
 }
