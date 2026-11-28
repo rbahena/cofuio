@@ -1,35 +1,35 @@
-<div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden selection:bg-blue-500/20 selection:text-blue-900">
+<div class="min-h-screen bg-[#0a192f] flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden selection:bg-sky-500/30 selection:text-white">
   <!-- Subtle Backlights -->
-  <div class="absolute -top-40 right-1/3 w-[500px] h-[300px] bg-blue-100/60 rounded-full blur-[140px] pointer-events-none"></div>
-  <div class="absolute -bottom-40 left-1/4 w-[400px] h-[300px] bg-amber-100/60 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute -top-40 right-1/3 w-[500px] h-[300px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute -bottom-40 left-1/4 w-[400px] h-[300px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
   <!-- Header / Logo -->
   <div class="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
     <a routerLink="/" class="inline-flex items-center gap-2.5 group mb-4">
       <span class="text-3xl transition-transform group-hover:scale-110">🍅</span>
       <div class="flex flex-col text-left">
-        <span class="text-2xl font-bold tracking-tight text-slate-900 leading-none">
+        <span class="text-2xl font-bold tracking-tight text-white leading-none">
           cofu
         </span>
-        <span class="text-[10px] text-blue-600 font-semibold tracking-wide mt-1">
+        <span class="text-[10px] text-sky-400 font-semibold tracking-wide mt-1">
           Conéctate, concéntrate y avanza
         </span>
       </div>
     </a>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
       Forja tu Disciplina
     </h2>
-    <p class="mt-2 text-sm text-slate-600">
-      Únete a la comunidad de Deep Work. Recibe <strong class="text-amber-700">+50 Pro Coins</strong> de bienvenida.
+    <p class="mt-2 text-sm text-slate-300">
+      Únete a la comunidad de Deep Work. Recibe <strong class="text-amber-400">+50 Pro Coins</strong> de bienvenida.
     </p>
   </div>
 
   <!-- Card -->
   <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4 sm:px-0">
-    <div class="bg-white py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/60 rounded-2xl border border-slate-200">
+    <div class="bg-[#0f2744] py-8 px-6 sm:px-10 shadow-2xl shadow-black/50 rounded-2xl border border-[#1e3e6b]">
       <!-- Error Alert -->
       @if (errorMessage()) {
-        <div class="mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
+        <div class="mb-5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-2">
           <span>⚠️</span>
           <span>{{ errorMessage() }}</span>
         </div>
@@ -38,7 +38,7 @@
       <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
         <!-- Nickname / Name -->
         <div>
-          <label for="name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+          <label for="name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
             Nombre de Guardián
           </label>
           <input
@@ -49,13 +49,13 @@
             (ngModelChange)="name.set($event)"
             name="name"
             placeholder="Ej. Alex Focus"
-            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors"
+            class="w-full px-4 py-3 rounded-xl bg-[#0a192f] border border-[#22477a] text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
           />
         </div>
 
         <!-- Email -->
         <div>
-          <label for="email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+          <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
             Correo Electrónico
           </label>
           <input
@@ -67,13 +67,13 @@
             (ngModelChange)="email.set($event)"
             name="email"
             placeholder="tu@correo.com"
-            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors"
+            class="w-full px-4 py-3 rounded-xl bg-[#0a192f] border border-[#22477a] text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
           />
         </div>
 
         <!-- Password -->
         <div>
-          <label for="password" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+          <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
             Contraseña
           </label>
           <input
@@ -85,15 +85,15 @@
             (ngModelChange)="password.set($event)"
             name="password"
             placeholder="Mínimo 8 caracteres"
-            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors"
+            class="w-full px-4 py-3 rounded-xl bg-[#0a192f] border border-[#22477a] text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
           />
         </div>
 
         <!-- Focus Commitment Selector -->
         <div class="pt-2">
-          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2 font-mono flex items-center justify-between">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono flex items-center justify-between">
             <span>Compromiso Semanal de Foco</span>
-            <span class="text-blue-700 font-bold">{{ commitmentDays() }} días / sem</span>
+            <span class="text-sky-400 font-bold">{{ commitmentDays() }} días / sem</span>
           </label>
           <div class="grid grid-cols-3 gap-2">
             @for (days of [3, 5, 7]; track days) {
@@ -101,12 +101,12 @@
                 type="button"
                 (click)="commitmentDays.set(days)"
                 class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all text-center cursor-pointer"
-                [class.border-blue-600]="commitmentDays() === days"
-                [class.bg-blue-50]="commitmentDays() === days"
-                [class.text-blue-700]="commitmentDays() === days"
-                [class.border-slate-200]="commitmentDays() !== days"
-                [class.bg-slate-50]="commitmentDays() !== days"
-                [class.text-slate-600]="commitmentDays() !== days"
+                [class.border-sky-400]="commitmentDays() === days"
+                [class.bg-sky-500/20]="commitmentDays() === days"
+                [class.text-sky-300]="commitmentDays() === days"
+                [class.border-[#22477a]]="commitmentDays() !== days"
+                [class.bg-[#0a192f]]="commitmentDays() !== days"
+                [class.text-slate-300]="commitmentDays() !== days"
               >
                 {{ days }} días
               </button>
@@ -122,9 +122,9 @@
             [ngModel]="agreeTerms()"
             (ngModelChange)="agreeTerms.set($event)"
             name="agreeTerms"
-            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+            class="mt-0.5 h-4 w-4 rounded border-[#22477a] bg-[#0a192f] text-sky-500 focus:ring-sky-400"
           />
-          <label for="terms" class="ml-2 block text-xs text-slate-600 leading-snug">
+          <label for="terms" class="ml-2 block text-xs text-slate-300 leading-snug">
             Acepto el compromiso de enfoque ético y disciplina personal de Cofu.
           </label>
         </div>
@@ -146,9 +146,9 @@
       </form>
 
       <!-- Login Link -->
-      <div class="mt-6 text-center text-xs text-slate-600 border-t border-slate-100 pt-5">
+      <div class="mt-6 text-center text-xs text-slate-400 border-t border-[#1e3e6b] pt-5">
         ¿Ya tienes una cuenta de guardián?
-        <a routerLink="/login" class="font-semibold text-blue-600 hover:text-blue-700 ml-1 transition-colors">
+        <a routerLink="/login" class="font-semibold text-sky-400 hover:text-sky-300 ml-1 transition-colors">
           Inicia sesión aquí
         </a>
       </div>

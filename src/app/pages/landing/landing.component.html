@@ -1,32 +1,32 @@
-<div class="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col selection:bg-blue-500/20 selection:text-blue-900 font-sans">
-  <!-- Top Navigation (Modern Light SaaS) -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 border-b border-slate-200/80 shadow-xs">
+<div class="min-h-screen bg-[#0a192f] text-slate-100 flex flex-col selection:bg-sky-500/25 selection:text-sky-200 font-sans">
+  <!-- Top Navigation (Oceanic Sapphire Navy) -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0a192f]/90 border-b border-[#1b3a64] shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <!-- Brand -->
       <a routerLink="/" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
         <span class="text-2xl transition-transform group-hover:scale-110">🍅</span>
         <div class="flex flex-col">
-          <span class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-none">
+          <span class="text-base sm:text-lg font-bold tracking-tight text-white leading-none">
             cofu
           </span>
-          <span class="text-[10px] text-blue-600 font-semibold tracking-wide mt-0.5 hidden xs:inline sm:inline">
+          <span class="text-[10px] text-sky-400 font-semibold tracking-wide mt-0.5 hidden xs:inline sm:inline">
             Conéctate, concéntrate y avanza
           </span>
         </div>
       </a>
 
       <!-- Center Quick Navigation (Desktop) -->
-      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-600 font-medium">
-        <a href="#pilares" class="hover:text-blue-600 transition-colors">7 Pilares</a>
-        <a href="#metodologias" class="hover:text-blue-600 transition-colors">Neurociencia</a>
-        <a href="#raid" class="hover:text-rose-600 transition-colors flex items-center gap-1.5">
+      <nav class="hidden md:flex items-center gap-6 text-xs text-slate-300 font-medium">
+        <a href="#pilares" class="hover:text-sky-300 transition-colors">7 Pilares</a>
+        <a href="#metodologias" class="hover:text-sky-300 transition-colors">Neurociencia</a>
+        <a href="#raid" class="hover:text-rose-400 transition-colors flex items-center gap-1.5">
           <span class="relative flex h-1.5 w-1.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-600"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-500"></span>
           </span>
           Raid de Jefes
         </a>
-        <a href="#avatares" class="hover:text-amber-600 transition-colors flex items-center gap-1">
+        <a href="#avatares" class="hover:text-amber-300 transition-colors flex items-center gap-1">
           <span>🛡️</span>
           <span>Avatares & Virtudes</span>
         </a>
@@ -36,13 +36,13 @@
       <div class="flex items-center gap-2 sm:gap-3">
         @if (auth.isAuthenticated()) {
           <div class="flex items-center gap-2 sm:gap-3">
-            <span class="text-xs text-slate-600 hidden sm:inline">Guardián: <strong class="text-blue-700">{{ auth.currentUser()?.name }}</strong></span>
-            <button (click)="auth.logout()" class="text-xs text-slate-600 hover:text-rose-600 px-3 py-1.5 rounded-lg border border-slate-300 hover:border-slate-400 bg-white transition-colors">
+            <span class="text-xs text-slate-300 hidden sm:inline">Guardián: <strong class="text-sky-300">{{ auth.currentUser()?.name }}</strong></span>
+            <button (click)="auth.logout()" class="text-xs text-slate-300 hover:text-rose-400 px-3 py-1.5 rounded-lg border border-[#23457a] bg-[#0e2340] hover:bg-[#14325a] transition-colors cursor-pointer">
               Cerrar Sesión
             </button>
           </div>
         } @else {
-          <a routerLink="/login" class="text-xs sm:text-sm text-slate-700 hover:text-slate-900 font-medium px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg hover:bg-slate-100 border border-slate-200 transition-all">
+          <a routerLink="/login" class="text-xs sm:text-sm text-slate-200 hover:text-white font-medium px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg hover:bg-sky-500/10 border border-[#23457a] bg-[#0e2340]/80 transition-all">
             Iniciar Sesión
           </a>
           <a routerLink="/register" class="text-xs sm:text-sm font-semibold bg-[#ff5733] hover:bg-[#ff4520] text-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg shadow-sm shadow-[#ff5733]/30 hover:shadow-[#ff5733]/40 transition-all shrink-0">
@@ -53,98 +53,98 @@
     </div>
   </header>
 
-  <!-- Hero Section (Light & Fresh SaaS with Framed Warrior Arena) -->
+  <!-- Hero Section (Deep Oceanic Sapphire with Framed Warrior Arena) -->
   <main class="flex-1">
-    <section class="relative bg-gradient-to-b from-blue-50/70 via-white to-slate-50/50 border-b border-slate-200 py-10 sm:py-14 lg:py-18 overflow-hidden">
-      <!-- Soft ambient background light -->
-      <div class="absolute -top-24 right-10 w-96 h-96 bg-blue-100/60 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 left-10 w-96 h-96 bg-amber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+    <section class="relative bg-gradient-to-b from-[#0b1f3c] via-[#0a192f] to-[#071324] border-b border-[#1b3a64] py-10 sm:py-14 lg:py-18 overflow-hidden">
+      <!-- Ambient oceanic lighting -->
+      <div class="absolute -top-24 right-10 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Column: Copy & Value Proposition -->
           <div class="lg:col-span-6 xl:col-span-5 text-left">
             <!-- Badge -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 text-[11px] font-semibold mb-4 shadow-2xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-400/40 bg-sky-500/15 text-sky-300 text-[11px] font-semibold mb-4 shadow-sm">
               <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
               </span>
               Nueva Generación de Deep Work Minimalista
             </div>
 
             <!-- Headline -->
-            <h1 class="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black tracking-tight text-slate-900 mb-4 leading-[1.12]">
+            <h1 class="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black tracking-tight text-white mb-4 leading-[1.12] drop-shadow-md">
               Domina tu tiempo.<br />
-              <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
+              <span class="bg-gradient-to-r from-sky-300 via-blue-200 to-amber-300 bg-clip-text text-transparent">
                 Vence a la procrastinación.
               </span>
             </h1>
 
             <!-- Subtitle -->
-            <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed font-normal max-w-lg">
+            <p class="text-sm sm:text-base text-slate-300 mb-6 leading-relaxed font-normal max-w-lg">
               Unimos las metodologías científicas de enfoque con dinámicas de rol ético. Cada minuto de trabajo real en tu burbuja de concentración combate la dispersión y forja tu disciplina.
             </p>
 
             <!-- Actions -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md mb-8">
-              <a routerLink="/register" class="px-6 py-3 rounded-xl font-bold bg-[#ff5733] hover:bg-[#ff4520] text-white shadow-md shadow-[#ff5733]/25 transition-all text-center flex items-center justify-center gap-2 group text-sm">
+              <a routerLink="/register" class="px-6 py-3 rounded-xl font-bold bg-[#ff5733] hover:bg-[#ff4520] text-white shadow-lg shadow-[#ff5733]/30 transition-all text-center flex items-center justify-center gap-2 group text-sm">
                 <span>Registrarme gratis</span>
                 <span class="transition-transform group-hover:translate-x-1">→</span>
               </a>
-              <a routerLink="/login" class="px-5 py-3 rounded-xl font-medium border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 shadow-2xs transition-all text-center text-sm">
+              <a routerLink="/login" class="px-5 py-3 rounded-xl font-medium border border-[#23457a] bg-[#0f2744] hover:bg-[#14335a] hover:border-sky-400/50 text-slate-200 shadow-sm transition-all text-center text-sm">
                 Iniciar Sesión
               </a>
             </div>
 
             <!-- Micro Social Proof & Metrics -->
-            <div class="grid grid-cols-3 gap-3 pt-5 border-t border-slate-200/90 max-w-md">
-              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <div class="text-lg sm:text-xl font-black text-slate-900 font-mono">100%</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Cero ruido & zen</div>
+            <div class="grid grid-cols-3 gap-3 pt-5 border-t border-[#1b3a64] max-w-md">
+              <div class="bg-[#0f2744]/80 p-2.5 rounded-xl border border-[#1e3e6b] shadow-inner">
+                <div class="text-lg sm:text-xl font-black text-white font-mono">100%</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Cero ruido & zen</div>
               </div>
-              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <div class="text-lg sm:text-xl font-black text-blue-600 font-mono">3 Métodos</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Pomodoro, 5m & Sapo</div>
+              <div class="bg-[#0f2744]/80 p-2.5 rounded-xl border border-[#1e3e6b] shadow-inner">
+                <div class="text-lg sm:text-xl font-black text-sky-400 font-mono">3 Métodos</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Pomodoro, 5m & Sapo</div>
               </div>
-              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
-                <div class="text-lg sm:text-xl font-black text-amber-600 font-mono">7 Virtudes</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Guardianes RPG</div>
+              <div class="bg-[#0f2744]/80 p-2.5 rounded-xl border border-[#1e3e6b] shadow-inner">
+                <div class="text-lg sm:text-xl font-black text-amber-300 font-mono">7 Virtudes</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Guardianes RPG</div>
               </div>
             </div>
           </div>
 
           <!-- Right Column: Framed Showcase Card (Warriors & Feet 100% Visible) -->
           <div class="lg:col-span-6 xl:col-span-7">
-            <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200/90 bg-gradient-to-b from-slate-900 to-[#070b14] shadow-2xl shadow-blue-950/15 p-2 sm:p-3">
+            <div class="relative w-full rounded-2xl overflow-hidden border border-[#22477a] bg-gradient-to-b from-[#0e223d] to-[#081528] shadow-2xl shadow-[#040b15]/60 p-2 sm:p-2.5">
               <!-- Window top bar (macOS / Live Arena style) -->
-              <div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-800/80 text-[11px] font-mono text-slate-400 mb-2">
+              <div class="flex items-center justify-between px-3 py-1.5 border-b border-[#1b3a64] text-[11px] font-mono text-slate-300 mb-2">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90"></span>
                 </div>
-                <div class="font-medium text-slate-300">cofu-arena-guardians.live</div>
-                <div class="flex items-center gap-1.5 text-blue-400 text-[10px]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                <div class="font-medium text-slate-200">cofu-arena-guardians.live</div>
+                <div class="flex items-center gap-1.5 text-sky-400 text-[10px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>142 en vivo</span>
                 </div>
               </div>
 
               <!-- Illustration Container (Uncropped, Complete Warriors with Feet Resting on Ground) -->
-              <div class="rounded-xl overflow-hidden bg-[#06080e] relative">
+              <div class="rounded-xl overflow-hidden bg-[#071324] relative">
                 <img
                   src="images/hero.png"
                   alt="Cofu Hero - Guardianes en Concentración"
                   class="w-full h-auto object-contain block select-none"
                 />
-                <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-white/10 rounded-xl"></div>
+                <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-sky-400/20 rounded-xl"></div>
               </div>
 
               <!-- Live Card Caption -->
-              <div class="mt-2.5 px-2 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-                <span class="flex items-center gap-1.5 text-slate-300">
-                  <span class="text-blue-400">🛡️</span> Los Guardianes de las 7 Virtudes Maestras
+              <div class="mt-2.5 px-2 flex items-center justify-between text-[11px] text-slate-300 font-medium">
+                <span class="flex items-center gap-1.5 text-slate-200">
+                  <span class="text-sky-400">🛡️</span> Los Guardianes de las 7 Virtudes Maestras
                 </span>
                 <span class="text-emerald-400 font-mono text-[10px]">Racha verificada ✓</span>
               </div>
@@ -155,32 +155,32 @@
     </section>
 
     <!-- The 7 Pillars Section -->
-    <section id="pilares" class="py-20 bg-white border-t border-slate-200 relative">
+    <section id="pilares" class="py-20 bg-[#071326] border-t border-[#162f52] relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
-          <span class="text-xs font-bold tracking-widest uppercase text-blue-600 mb-2 font-mono block">Arquitectura Esencial</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Los 7 Pilares de Cofu</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-3">
+          <span class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2 font-mono block">Arquitectura Esencial</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Los 7 Pilares de Cofu</h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-3">
             Una plataforma modular diseñada para erradicar el desorden cognitivo y concentrarse en lo que realmente importa.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           @for (pillar of pillars; track pillar.id) {
-            <div class="relative group p-6 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-300 transition-all duration-300 flex flex-col justify-between shadow-2xs hover:shadow-md">
+            <div class="relative group p-6 rounded-2xl bg-gradient-to-b from-[#0f2744] to-[#0b1f38] border border-[#1b3e6d] hover:border-sky-400/60 transition-all duration-300 flex flex-col justify-between shadow-lg shadow-[#040c18]/30">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="text-3xl p-2.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                  <span class="text-3xl p-2.5 rounded-xl bg-[#09172c] border border-[#1d3d69] shadow-inner">
                     {{ pillar.icon }}
                   </span>
                   <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-md border {{ pillar.color }}">
                     {{ pillar.number }} • {{ pillar.badge }}
                   </span>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
                   {{ pillar.title }}
                 </h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
+                <p class="text-sm text-slate-300 leading-relaxed">
                   {{ pillar.desc }}
                 </p>
               </div>
@@ -191,58 +191,58 @@
     </section>
 
     <!-- Scientific Focus Loop (Neurociencia Táctica) -->
-    <section id="metodologias" class="py-20 bg-slate-50 border-t border-slate-200 relative">
+    <section id="metodologias" class="py-20 bg-[#0a192f] border-t border-[#162f52] relative">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16">
-          <span class="text-xs font-bold tracking-widest uppercase text-blue-600 mb-2 font-mono block">Neurociencia Táctica</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">El Bucle Nuclear de Productividad</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-3">
+          <span class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2 font-mono block">Neurociencia Táctica</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">El Bucle Nuclear de Productividad</h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-3">
             Tres metodologías integradas en un selector de 1 clic para pulverizar la fricción mental en cualquier momento del día.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <!-- Pomodoro -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="p-6 rounded-2xl bg-[#0f2542] border border-[#1c3c69] shadow-md flex flex-col justify-between">
             <div>
-              <div class="text-orange-600 font-mono text-xs font-bold uppercase mb-2">Francesco Cirillo</div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">🍅 Técnica Pomodoro</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              <div class="text-orange-400 font-mono text-xs font-bold uppercase mb-2">Francesco Cirillo</div>
+              <h3 class="text-xl font-bold text-white mb-3">🍅 Técnica Pomodoro</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
                 Bloques estructurados de 25, 45 o 60 minutos con descansos restaurativos. Protege la energía cognitiva de la fatiga.
               </p>
             </div>
-            <div class="pt-4 border-t border-slate-100 text-xs text-orange-600 font-semibold font-mono">
+            <div class="pt-4 border-t border-[#1c3c69] text-xs text-orange-300 font-semibold font-mono">
               Recompensa: Tomates de esfuerzo & Pro Coins regulares
             </div>
           </div>
 
           <!-- 5 Minutos (Featured) -->
-          <div class="p-6 rounded-2xl bg-gradient-to-b from-blue-50/80 to-white border-2 border-blue-400 shadow-md shadow-blue-500/5 flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white text-[10px] font-mono font-bold uppercase rounded-bl-lg">
+          <div class="p-6 rounded-2xl bg-gradient-to-b from-[#133057] to-[#0c223e] border-2 border-sky-400 shadow-xl shadow-sky-500/10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-3 py-1 bg-sky-500 text-slate-900 text-[10px] font-mono font-bold uppercase rounded-bl-lg">
               Anti-Fricción
             </div>
             <div>
-              <div class="text-blue-700 font-mono text-xs font-bold uppercase mb-2">David Allen</div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">⚡ Regla de los 5 Minutos</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              <div class="text-sky-300 font-mono text-xs font-bold uppercase mb-2">David Allen</div>
+              <h3 class="text-xl font-bold text-white mb-3">⚡ Regla de los 5 Minutos</h3>
+              <p class="text-sm text-slate-200 leading-relaxed mb-4">
                 Micro-temporizador suave: «Solo 5 minutos; si al sonar quieres parar eres libre. Si entraste en flujo, el temporizador continúa solo».
               </p>
             </div>
-            <div class="pt-4 border-t border-blue-100 text-xs text-blue-700 font-semibold font-mono">
+            <div class="pt-4 border-t border-sky-500/30 text-xs text-sky-300 font-semibold font-mono">
               Recompensa: Elimina la resistencia mental inicial
             </div>
           </div>
 
           <!-- Rana -->
-          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="p-6 rounded-2xl bg-[#0f2542] border border-[#1c3c69] shadow-md flex flex-col justify-between">
             <div>
-              <div class="text-emerald-700 font-mono text-xs font-bold uppercase mb-2">Brian Tracy</div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">🐸 Cómete la Rana</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              <div class="text-emerald-400 font-mono text-xs font-bold uppercase mb-2">Brian Tracy</div>
+              <h3 class="text-xl font-bold text-white mb-3">🐸 Cómete la Rana</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
                 Afronta la tarea más intimidante o postergada al inicio de tu jornada. Elimina el desgaste por preocupación inconsciente.
               </p>
             </div>
-            <div class="pt-4 border-t border-slate-100 text-xs text-emerald-700 font-semibold font-mono">
+            <div class="pt-4 border-t border-[#1c3c69] text-xs text-emerald-300 font-semibold font-mono">
               Recompensa: Golpe Crítico en Raid (+300 DMG) & +50% Coins
             </div>
           </div>
@@ -250,22 +250,25 @@
       </div>
     </section>
 
-    <!-- Boss Raid Combat Section (Light Arena) -->
-    <section id="raid" class="py-20 bg-gradient-to-b from-white via-rose-50/30 to-slate-50 border-t border-slate-200 relative overflow-hidden">
+    <!-- Boss Raid Combat Section (Sapphire Arena) -->
+    <section id="raid" class="py-20 bg-gradient-to-b from-[#081426] via-[#101930] to-[#071326] border-t border-[#162f52] relative overflow-hidden">
+      <!-- Soft red/orange ambient light -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-rose-500/10 blur-[140px] pointer-events-none rounded-full"></div>
+
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-200 bg-rose-50 text-rose-700 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-rose-500/40 bg-rose-500/15 text-rose-300 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
             </span>
             Raid Comunitario RPG en Vivo
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Combate vs Jefes: <span class="bg-gradient-to-r from-rose-600 via-orange-600 to-amber-600 bg-clip-text text-transparent">El Dragón de la Desidia</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            Combate vs Jefes: <span class="bg-gradient-to-r from-rose-400 via-orange-300 to-amber-300 bg-clip-text text-transparent">El Dragón de la Desidia</span>
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
             La procrastinación no se vence en soledad. Cada minuto de trabajo real en tu Pomodoro se convierte en impacto de daño colectivo para abatir al Boss Semanal.
           </p>
         </div>
@@ -273,42 +276,42 @@
         <!-- 2-Column Raid Grid: Left Boss Arena, Right Live Leaderboard -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Left: Boss Card & Live Combat Arena (7 Cols) -->
-          <div class="lg:col-span-7 rounded-2xl bg-white border border-rose-200/90 p-6 sm:p-8 shadow-xl shadow-rose-950/5 relative flex flex-col justify-between overflow-hidden">
+          <div class="lg:col-span-7 rounded-2xl bg-gradient-to-b from-[#142340] to-[#0b172d] border border-rose-500/40 p-6 sm:p-8 shadow-2xl shadow-rose-950/20 relative flex flex-col justify-between overflow-hidden">
             <div>
               <!-- Top Arena Status Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-rose-100">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#21375d]">
                 <div class="flex items-center gap-2.5">
                   <span class="flex h-2.5 w-2.5 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-80"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-80"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                   </span>
-                  <span class="text-xs font-mono font-bold text-rose-700 uppercase tracking-wide">
+                  <span class="text-xs font-mono font-bold text-rose-300 uppercase tracking-wide">
                     En combate en vivo
                   </span>
                 </div>
-                <div class="text-xs font-mono text-slate-600 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-md">
+                <div class="text-xs font-mono text-slate-300 bg-[#0c1c33] border border-[#1e3c66] px-2.5 py-1 rounded-md">
                   ⏱️ Reset: {{ bossInfo.resetTime }}
                 </div>
               </div>
 
               <!-- Boss Avatar & Title -->
               <div class="flex items-center gap-4 sm:gap-5 my-6">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-rose-100 to-orange-100 border border-rose-200 flex items-center justify-center text-4xl sm:text-5xl shadow-sm shrink-0">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-rose-950/80 to-[#1e1026] border border-rose-500/50 flex items-center justify-center text-4xl sm:text-5xl shadow-md shrink-0">
                   🐉
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono font-bold text-orange-600 uppercase tracking-wider">
+                    <span class="text-xs font-mono font-bold text-orange-400 uppercase tracking-wider">
                       Boss Semanal Nivel {{ bossInfo.level }}
                     </span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold">
                       Fase Crítica
                     </span>
                   </div>
-                  <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-1">
                     {{ bossInfo.name }}
                   </h3>
-                  <p class="text-xs text-slate-500 mt-0.5">
+                  <p class="text-xs text-slate-300 mt-0.5">
                     {{ bossInfo.subtitle }}
                   </p>
                 </div>
@@ -317,61 +320,61 @@
               <!-- Boss Health Bar -->
               <div class="mb-6">
                 <div class="flex justify-between items-end text-xs font-mono mb-2">
-                  <span class="text-slate-600 font-medium">Vida restante del Jefe:</span>
-                  <span class="font-bold text-rose-600">
+                  <span class="text-slate-300 font-medium">Vida restante del Jefe:</span>
+                  <span class="font-bold text-rose-300">
                     {{ bossInfo.currentHp | number }} / {{ bossInfo.maxHp | number }} HP ({{ bossInfo.hpPercentage }}%)
                   </span>
                 </div>
-                <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200 shadow-inner">
+                <div class="h-4 w-full bg-[#060e1c] rounded-full overflow-hidden p-0.5 border border-[#1d3557] shadow-inner">
                   <div
                     class="h-full bg-gradient-to-r from-orange-500 via-rose-500 to-red-600 rounded-full transition-all duration-700 relative overflow-hidden"
                     [style.width.%]="bossInfo.hpPercentage"
                   >
-                    <div class="absolute inset-0 bg-white/25 animate-pulse"></div>
+                    <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
                   </div>
                 </div>
-                <div class="flex justify-between text-[11px] text-slate-500 mt-2 font-mono">
-                  <span>💥 Daño colectivo hoy: <strong class="text-orange-600 font-semibold">+{{ bossInfo.todayDamage | number }} HP</strong></span>
-                  <span>👥 <strong class="text-blue-600 font-semibold">{{ bossInfo.activeGuardians }} guardianes</strong> activos</span>
+                <div class="flex justify-between text-[11px] text-slate-300 mt-2 font-mono">
+                  <span>💥 Daño colectivo hoy: <strong class="text-orange-300 font-semibold">+{{ bossInfo.todayDamage | number }} HP</strong></span>
+                  <span>👥 <strong class="text-sky-300 font-semibold">{{ bossInfo.activeGuardians }} guardianes</strong> activos</span>
                 </div>
               </div>
 
               <!-- Combat Multipliers Rule Cards -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-left">
-                  <div class="text-[10px] font-mono text-blue-700 font-bold uppercase">1 Minuto Pomodoro</div>
-                  <div class="text-sm font-bold text-slate-900 mt-0.5 font-mono">10 Daño directo</div>
-                  <div class="text-[10px] text-slate-500 mt-0.5">Constancia verificada</div>
+                <div class="p-3 rounded-xl bg-[#09172c] border border-[#1b3a64] text-left">
+                  <div class="text-[10px] font-mono text-sky-400 font-bold uppercase">1 Minuto Pomodoro</div>
+                  <div class="text-sm font-bold text-white mt-0.5 font-mono">10 Daño directo</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Constancia verificada</div>
                 </div>
-                <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 text-left">
-                  <div class="text-[10px] font-mono text-emerald-700 font-bold uppercase">🐸 Cómete la Rana</div>
-                  <div class="text-sm font-bold text-emerald-800 mt-0.5 font-mono">¡Golpe Crítico! +300</div>
-                  <div class="text-[10px] text-slate-500 mt-0.5">Primera sesión del día</div>
+                <div class="p-3 rounded-xl bg-[#0a1f2f] border border-emerald-500/40 text-left">
+                  <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">🐸 Cómete la Rana</div>
+                  <div class="text-sm font-bold text-emerald-300 mt-0.5 font-mono">¡Golpe Crítico! +300</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Primera sesión del día</div>
                 </div>
-                <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-left">
-                  <div class="text-[10px] font-mono text-amber-800 font-bold uppercase">⚡ Racha 7+ Días</div>
-                  <div class="text-sm font-bold text-amber-900 mt-0.5 font-mono">+25% Daño de Raid</div>
-                  <div class="text-[10px] text-slate-500 mt-0.5">Aura de Fuego Colectivo</div>
+                <div class="p-3 rounded-xl bg-[#1a1b24] border border-amber-500/40 text-left">
+                  <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">⚡ Racha 7+ Días</div>
+                  <div class="text-sm font-bold text-amber-300 mt-0.5 font-mono">+25% Daño de Raid</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">Aura de Fuego Colectivo</div>
                 </div>
               </div>
             </div>
 
             <!-- Live Combat Ticker (Real-Time Events) -->
-            <div class="pt-4 border-t border-slate-100">
-              <div class="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wide mb-2 flex items-center justify-between">
+            <div class="pt-4 border-t border-[#1e3860]">
+              <div class="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wide mb-2 flex items-center justify-between">
                 <span>⚔️ Bitácora de Daño en Tiempo Real</span>
-                <span class="text-[10px] text-blue-600 font-medium">Sincronizado vía WebSocket</span>
+                <span class="text-[10px] text-sky-400 font-medium">Sincronizado vía WebSocket</span>
               </div>
               <div class="space-y-2">
                 @for (event of recentCombatEvents; track event.guardian) {
-                  <div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-slate-50 border border-slate-200/80">
+                  <div class="flex items-center justify-between text-xs py-1.5 px-3 rounded-lg bg-[#071224] border border-[#162f52]">
                     <div class="flex items-center gap-2">
                       <span>{{ event.icon }}</span>
-                      <strong class="text-slate-800">{{ event.guardian }}</strong>
-                      <span class="text-slate-500 hidden sm:inline">{{ event.action }}</span>
+                      <strong class="text-white">{{ event.guardian }}</strong>
+                      <span class="text-slate-300 hidden sm:inline">{{ event.action }}</span>
                     </div>
                     <div class="flex items-center gap-3">
-                      <span class="font-mono font-bold text-rose-600">{{ event.damage }}</span>
+                      <span class="font-mono font-bold text-rose-400">{{ event.damage }}</span>
                       <span class="text-[10px] text-slate-400 font-mono">{{ event.time }}</span>
                     </div>
                   </div>
@@ -381,17 +384,17 @@
           </div>
 
           <!-- Right: Podio Semanal de Honor (5 Cols) -->
-          <div class="lg:col-span-5 rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-7 flex flex-col justify-between shadow-xl shadow-slate-200/40">
+          <div class="lg:col-span-5 rounded-2xl bg-gradient-to-b from-[#0f2542] to-[#0b1b33] border border-[#1b3c69] p-6 sm:p-7 flex flex-col justify-between shadow-xl">
             <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-[#1c3a64]">
                 <div>
-                  <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <h3 class="text-lg font-bold text-white flex items-center gap-2">
                     <span>🏆</span>
                     <span>Podio Semanal de Honor</span>
                   </h3>
-                  <p class="text-xs text-slate-500 mt-0.5">Top Guardianes con mayor aporte al Raid</p>
+                  <p class="text-xs text-slate-300 mt-0.5">Top Guardianes con mayor aporte al Raid</p>
                 </div>
-                <span class="text-[10px] font-mono px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-800 font-bold">
+                <span class="text-[10px] font-mono px-2 py-1 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold">
                   Semana 47
                 </span>
               </div>
@@ -400,37 +403,37 @@
               <div class="space-y-2.5">
                 @for (hero of topRaidGuardians; track hero.rank) {
                   <div class="flex items-center justify-between p-3 rounded-xl border transition-all duration-200"
-                    [class.bg-amber-50/70]="hero.rank === 1"
-                    [class.border-amber-300]="hero.rank === 1"
-                    [class.bg-slate-50/50]="hero.rank !== 1"
-                    [class.border-slate-200]="hero.rank !== 1"
+                    [class.bg-amber-500/15]="hero.rank === 1"
+                    [class.border-amber-400/50]="hero.rank === 1"
+                    [class.bg-[#08182d]]="hero.rank !== 1"
+                    [class.border-[#183459]]="hero.rank !== 1"
                   >
                     <div class="flex items-center gap-3">
                       <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono font-bold text-sm shrink-0"
-                        [class.bg-amber-200/60]="hero.rank === 1"
-                        [class.text-amber-900]="hero.rank === 1"
-                        [class.bg-slate-200/60]="hero.rank !== 1"
-                        [class.text-slate-700]="hero.rank !== 1"
+                        [class.bg-amber-500/20]="hero.rank === 1"
+                        [class.text-amber-300]="hero.rank === 1"
+                        [class.bg-[#0f243f]]="hero.rank !== 1"
+                        [class.text-slate-300]="hero.rank !== 1"
                       >
                         {{ hero.rank === 1 ? '🥇' : (hero.rank === 2 ? '🥈' : (hero.rank === 3 ? '🥉' : '#' + hero.rank)) }}
                       </div>
                       <div class="flex items-center gap-2">
                         <span class="text-xl">{{ hero.avatar }}</span>
                         <div>
-                          <div class="text-xs font-bold text-slate-900 leading-tight">
+                          <div class="text-xs font-bold text-white leading-tight">
                             {{ hero.name }}
                           </div>
-                          <div class="text-[10px] text-slate-500 font-mono mt-0.5">
+                          <div class="text-[10px] text-slate-400 font-mono mt-0.5">
                             {{ hero.badge }} • Racha {{ hero.streak }}d
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="text-right">
-                      <div class="text-xs font-mono font-bold text-blue-700">
+                      <div class="text-xs font-mono font-bold text-sky-400">
                         {{ hero.damage | number }} DMG
                       </div>
-                      <div class="text-[10px] text-slate-500 font-mono">
+                      <div class="text-[10px] text-slate-400 font-mono">
                         {{ hero.pomodoros }} Tomates 🍅
                       </div>
                     </div>
@@ -440,11 +443,11 @@
             </div>
 
             <!-- Victory Bounty Card -->
-            <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-amber-50 via-orange-50/50 to-white border border-amber-200 flex items-center gap-3.5">
+            <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-amber-500/20 via-orange-500/10 to-transparent border border-amber-400/30 flex items-center gap-3.5">
               <span class="text-3xl shrink-0">🎁</span>
               <div>
-                <div class="text-xs font-bold text-amber-900">Botín de Victoria Compartido</div>
-                <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
+                <div class="text-xs font-bold text-amber-300">Botín de Victoria Compartido</div>
+                <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
                   Al derrotar al Dragón antes del domingo: <strong>+500 Pro Coins</strong> colectivas y la insignia conmemorativa para todos los combatientes activos.
                 </p>
               </div>
@@ -455,17 +458,17 @@
     </section>
 
     <!-- Avatars & Heroic Badges Section -->
-    <section id="avatares" class="py-20 bg-white border-t border-slate-200 relative">
+    <section id="avatares" class="py-20 bg-[#071326] border-t border-[#162f52] relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-200 bg-amber-50 text-amber-800 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-400/40 bg-amber-500/15 text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider mb-3">
             <span>🛡️</span> Identidad Heroica & Mérito Puro
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Los 7 Guardianes y el <span class="bg-gradient-to-r from-amber-600 via-yellow-600 to-blue-600 bg-clip-text text-transparent">Arsenal Heroico</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            Los 7 Guardianes y el <span class="bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-300 bg-clip-text text-transparent">Arsenal Heroico</span>
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
             Sin microtransacciones ni pases de batalla de pago. Cada guardián y cada reliquia se forjan exclusivamente mediante minutos verificados de concentración en tu arena personal.
           </p>
         </div>
@@ -474,27 +477,29 @@
         <div class="mb-16">
           <div class="flex items-center justify-between mb-6">
             <div>
-              <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
                 <span>🛡️</span>
                 <span>Los 7 Guardianes de las Virtudes Maestras</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Avatares evolutivos que despiertan conforme conquistas diferentes facetas del enfoque</p>
+              <p class="text-xs text-slate-400 mt-0.5">Avatares evolutivos que despiertan conforme conquistas diferentes facetas del enfoque</p>
             </div>
-            <span class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200 hidden sm:inline">2 / 7 Desbloqueados</span>
+            <span class="text-xs font-mono font-bold text-sky-400 bg-sky-500/15 px-2.5 py-1 rounded-md border border-sky-400/40 hidden sm:inline">2 / 7 Desbloqueados</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
             @for (guardian of guardians; track guardian.id) {
-              <div class="rounded-2xl p-4.5 border transition-all duration-300 flex flex-col justify-between relative group hover:-translate-y-1 shadow-2xs hover:shadow-md"
-                [class.bg-white]="guardian.unlocked"
-                [class.border-blue-300]="guardian.unlocked"
-                [class.bg-slate-50/70]="!guardian.unlocked"
-                [class.border-slate-200]="!guardian.unlocked"
+              <div class="rounded-2xl p-4.5 border transition-all duration-300 flex flex-col justify-between relative group hover:-translate-y-1 shadow-md"
+                [class.bg-gradient-to-b]="guardian.unlocked"
+                [class.from-[#122e54]]="guardian.unlocked"
+                [class.to-[#0d2240]]="guardian.unlocked"
+                [class.border-sky-400]="guardian.unlocked"
+                [class.bg-[#0a1b32]]="!guardian.unlocked"
+                [class.border-[#173357]]="!guardian.unlocked"
               >
                 <div>
                   <!-- Guardian Icon & Level Badge -->
                   <div class="flex items-center justify-between mb-3">
-                    <span class="text-3xl p-2 rounded-xl bg-slate-100 border border-slate-200/80 shadow-2xs group-hover:scale-110 transition-transform">
+                    <span class="text-3xl p-2 rounded-xl bg-[#071324] border border-[#1a385f] shadow-inner group-hover:scale-110 transition-transform">
                       {{ guardian.icon }}
                     </span>
                     <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border {{ guardian.color }}">
@@ -503,27 +508,27 @@
                   </div>
 
                   <!-- Guardian Name & Virtue -->
-                  <h4 class="text-sm font-bold text-slate-900 leading-tight mb-1 group-hover:text-blue-600 transition-colors">
+                  <h4 class="text-sm font-bold text-white leading-tight mb-1 group-hover:text-sky-300 transition-colors">
                     {{ guardian.name }}
                   </h4>
-                  <div class="text-[11px] font-mono text-amber-800 font-semibold mb-3">
+                  <div class="text-[11px] font-mono text-amber-300 font-semibold mb-3">
                     {{ guardian.virtue }}
                   </div>
                 </div>
 
                 <!-- Unlock Requirement / Progress -->
-                <div class="pt-3 border-t border-slate-100 mt-2">
-                  <div class="text-[10px] text-slate-500 leading-snug">
+                <div class="pt-3 border-t border-[#163052] mt-2">
+                  <div class="text-[10px] text-slate-400 leading-snug">
                     {{ guardian.requirement }}
                   </div>
                   @if (guardian.progress) {
                     <div class="mt-2">
-                      <div class="flex justify-between text-[9px] font-mono text-slate-500 mb-1">
+                      <div class="flex justify-between text-[9px] font-mono text-slate-400 mb-1">
                         <span>Progreso</span>
-                        <span class="text-blue-700 font-bold">{{ guardian.progress }}</span>
+                        <span class="text-sky-300 font-bold">{{ guardian.progress }}</span>
                       </div>
-                      <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-blue-600 rounded-full w-2/3"></div>
+                      <div class="h-1.5 w-full bg-[#08182b] rounded-full overflow-hidden">
+                        <div class="h-full bg-sky-400 rounded-full w-2/3"></div>
                       </div>
                     </div>
                   }
@@ -537,35 +542,35 @@
         <div>
           <div class="flex items-center justify-between mb-6">
             <div>
-              <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h3 class="text-xl font-bold text-white flex items-center gap-2">
                 <span>⚔️</span>
                 <span>Arsenal Heroico & Insignias Funcionales</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">Reliquias que protegen tu racha, multiplican recompensas o conmemoran hitos legendarios</p>
+              <p class="text-xs text-slate-400 mt-0.5">Reliquias que protegen tu racha, multiplican recompensas o conmemoran hitos legendarios</p>
             </div>
-            <span class="text-xs font-mono font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 hidden sm:inline">Sin micropagos • 100% Mérito</span>
+            <span class="text-xs font-mono font-bold text-amber-300 bg-amber-500/15 px-2.5 py-1 rounded-md border border-amber-400/40 hidden sm:inline">Sin micropagos • 100% Mérito</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             @for (badge of heroicBadges; track badge.id) {
-              <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-blue-300 flex flex-col justify-between relative overflow-hidden group transition-all duration-300">
+              <div class="p-6 rounded-2xl bg-gradient-to-b from-[#0e2544] to-[#0a1a30] border border-[#1b3d6a] hover:border-sky-400/60 shadow-xl flex flex-col justify-between relative overflow-hidden group transition-all duration-300">
                 <div>
                   <div class="flex items-center justify-between mb-4">
-                    <span class="text-3xl p-3 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs group-hover:scale-110 transition-transform">
+                    <span class="text-3xl p-3 rounded-xl bg-[#071324] border border-[#1b3a62] shadow-inner group-hover:scale-110 transition-transform">
                       {{ badge.icon }}
                     </span>
                     <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-md border uppercase {{ badge.glow }}">
                       {{ badge.category }}
                     </span>
                   </div>
-                  <h4 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  <h4 class="text-lg font-bold text-white mb-2 group-hover:text-sky-300 transition-colors">
                     {{ badge.title }}
                   </h4>
-                  <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                  <p class="text-xs text-slate-300 leading-relaxed mb-4">
                     {{ badge.desc }}
                   </p>
                 </div>
-                <div class="pt-3 border-t border-slate-100 text-[11px] font-mono text-blue-700 font-semibold flex items-center justify-between">
+                <div class="pt-3 border-t border-[#18365d] text-[11px] font-mono text-sky-300 font-semibold flex items-center justify-between">
                   <span>Desbloqueo ético</span>
                   <span>Minutos de Foco ✓</span>
                 </div>
@@ -577,36 +582,36 @@
     </section>
 
     <!-- Ethical RPG Banner -->
-    <section id="filosofia" class="py-20 bg-gradient-to-b from-slate-50 via-blue-50/40 to-white border-t border-slate-200">
+    <section id="filosofia" class="py-20 bg-gradient-to-b from-[#071326] via-[#0d2340] to-[#0a192f] border-t border-[#162f52]">
       <div class="max-w-4xl mx-auto px-4 text-center">
         <span class="text-4xl mb-4 inline-block">🛡️</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
           Cero Pay-to-Win. El mérito no se compra.
         </h2>
-        <p class="text-slate-600 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
+        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
           Los Guardianes de las 7 Virtudes Maestras y las insignias del Salón de la Fama se desbloquean única y exclusivamente mediante minutos reales de concentración verificada. Nadie puede comprar tu constancia con dinero real.
         </p>
-        <a routerLink="/register" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold bg-[#ff5733] hover:bg-[#ff4520] text-white shadow-xl shadow-[#ff5733]/30 transition-all">
+        <a routerLink="/register" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold bg-[#ff5733] hover:bg-[#ff4520] text-white shadow-xl shadow-[#ff5733]/30 transition-all cursor-pointer">
           Forjar mi Disciplina Ahora
         </a>
       </div>
     </section>
   </main>
 
-  <!-- Footer (Clean Light SaaS) -->
-  <footer class="border-t border-slate-200 py-10 bg-white text-slate-500 text-xs">
+  <!-- Footer (Deep Oceanic Sapphire) -->
+  <footer class="border-t border-[#132845] py-10 bg-[#050e1b] text-slate-400 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
         <span class="text-base">🍅</span>
-        <span class="text-slate-900 font-semibold">Cofu</span>
+        <span class="text-white font-semibold">Cofu</span>
         <span>— Conéctate, concéntrate y avanza</span>
       </div>
       <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-medium">
-        <a routerLink="/login" class="hover:text-blue-600 transition-colors">Iniciar Sesión</a>
-        <a routerLink="/register" class="hover:text-blue-600 transition-colors">Registro</a>
-        <a href="#pilares" class="hover:text-blue-600 transition-colors">7 Pilares</a>
-        <a href="#raid" class="hover:text-rose-600 transition-colors">Raid de Jefes</a>
-        <a href="#avatares" class="hover:text-amber-600 transition-colors">Avatares & Virtudes</a>
+        <a routerLink="/login" class="hover:text-sky-300 transition-colors">Iniciar Sesión</a>
+        <a routerLink="/register" class="hover:text-sky-300 transition-colors">Registro</a>
+        <a href="#pilares" class="hover:text-sky-300 transition-colors">7 Pilares</a>
+        <a href="#raid" class="hover:text-rose-400 transition-colors">Raid de Jefes</a>
+        <a href="#avatares" class="hover:text-amber-300 transition-colors">Avatares & Virtudes</a>
       </div>
       <div>
         © 2026 Cofu. Todos los derechos reservados.

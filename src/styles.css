@@ -3,29 +3,29 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --color-cofu-bg: #f8fafc;
-  --color-cofu-surface: #ffffff;
-  --color-cofu-card: #ffffff;
-  --color-cofu-border: #e2e8f0;
+  --color-cofu-bg: #0a192f;
+  --color-cofu-surface: #0f2744;
+  --color-cofu-card: #132f54;
+  --color-cofu-border: #1e3e6b;
   --color-cofu-coral: #ff5733;
-  --color-cofu-blue: #2563eb;
-  --color-cofu-cyan: #0284c7;
-  --color-cofu-violet: #7c3aed;
-  --color-cofu-emerald: #059669;
+  --color-cofu-blue: #3b82f6;
+  --color-cofu-cyan: #38bdf8;
+  --color-cofu-violet: #818cf8;
+  --color-cofu-emerald: #34d399;
 }
 
-/* Custom Scrollbar for Light SaaS Theme */
+/* Custom Scrollbar for Oceanic Navy Theme */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #071324;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #1b3a64;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #254d85;
 }
