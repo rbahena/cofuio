@@ -1,0 +1,157 @@
+<div class="min-h-screen bg-[#06080e] flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden selection:bg-cyan-500/25 selection:text-cyan-200">
+  <!-- Subtle Backlights -->
+  <div class="absolute -top-40 right-1/3 w-[500px] h-[300px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+  <div class="absolute -bottom-40 left-1/4 w-[400px] h-[300px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <!-- Header / Logo -->
+  <div class="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
+    <a routerLink="/" class="inline-flex items-center gap-2.5 group mb-4">
+      <span class="text-3xl transition-transform group-hover:scale-110">🍅</span>
+      <div class="flex flex-col text-left">
+        <span class="text-2xl font-bold tracking-tight text-white leading-none">
+          cofu
+        </span>
+        <span class="text-[10px] text-cyan-400/80 font-medium tracking-wide mt-1">
+          Conéctate, concéntrate y avanza
+        </span>
+      </div>
+    </a>
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+      Forja tu Disciplina
+    </h2>
+    <p class="mt-2 text-sm text-slate-400">
+      Únete a la comunidad de Deep Work. Recibe <strong class="text-amber-300">+50 Pro Coins</strong> de bienvenida.
+    </p>
+  </div>
+
+  <!-- Card -->
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4 sm:px-0">
+    <div class="bg-[#0b101c] py-8 px-6 sm:px-10 shadow-2xl shadow-black/90 rounded-2xl border border-[#18243b]">
+      <!-- Error Alert -->
+      @if (errorMessage()) {
+        <div class="mb-5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-2">
+          <span>⚠️</span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <form (submit)="onSubmit(); $event.preventDefault()" class="space-y-4">
+        <!-- Nickname / Name -->
+        <div>
+          <label for="name" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
+            Nombre de Guardián
+          </label>
+          <input
+            id="name"
+            type="text"
+            required
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+            name="name"
+            placeholder="Ej. Alex Focus"
+            class="w-full px-4 py-3 rounded-xl bg-[#080d17] border border-[#1b273d] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+          />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="email" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
+            Correo Electrónico
+          </label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="email"
+            required
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            placeholder="tu@correo.com"
+            class="w-full px-4 py-3 rounded-xl bg-[#080d17] border border-[#1b273d] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+          />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 font-mono">
+            Contraseña
+          </label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            name="password"
+            placeholder="Mínimo 8 caracteres"
+            class="w-full px-4 py-3 rounded-xl bg-[#080d17] border border-[#1b273d] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+          />
+        </div>
+
+        <!-- Focus Commitment Selector -->
+        <div class="pt-2">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 font-mono flex items-center justify-between">
+            <span>Compromiso Semanal de Foco</span>
+            <span class="text-cyan-400 font-bold">{{ commitmentDays() }} días / sem</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            @for (days of [3, 5, 7]; track days) {
+              <button
+                type="button"
+                (click)="commitmentDays.set(days)"
+                class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all text-center"
+                [class.border-cyan-500]="commitmentDays() === days"
+                [class.bg-cyan-500/15]="commitmentDays() === days"
+                [class.text-cyan-300]="commitmentDays() === days"
+                [class.border-[#1b273d]]="commitmentDays() !== days"
+                [class.bg-[#080d17]]="commitmentDays() !== days"
+                [class.text-slate-400]]="commitmentDays() !== days"
+              >
+                {{ days }} días
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Terms Pact -->
+        <div class="flex items-start pt-2">
+          <input
+            id="terms"
+            type="checkbox"
+            [ngModel]="agreeTerms()"
+            (ngModelChange)="agreeTerms.set($event)"
+            name="agreeTerms"
+            class="mt-0.5 h-4 w-4 rounded bg-[#080d17] border-[#1b273d] text-cyan-500 focus:ring-cyan-500 focus:ring-offset-[#0b101c]"
+          />
+          <label for="terms" class="ml-2 block text-xs text-slate-400 leading-snug">
+            Acepto el compromiso de enfoque ético y disciplina personal de Cofu.
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="w-full py-3.5 px-4 rounded-xl font-bold bg-[#ff5733] hover:bg-[#ff4520] disabled:opacity-50 text-white text-sm shadow-lg shadow-[#ff5733]/25 transition-all flex items-center justify-center gap-2 mt-4"
+        >
+          @if (isLoading()) {
+            <span class="inline-block animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
+            <span>Creando guardián...</span>
+          } @else {
+            <span>Crear Cuenta & Despertar Guardián</span>
+            <span>🐢</span>
+          }
+        </button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="mt-6 text-center text-xs text-slate-400 border-t border-[#18243b] pt-5">
+        ¿Ya tienes una cuenta de guardián?
+        <a routerLink="/login" class="font-semibold text-cyan-400 hover:text-cyan-300 ml-1 transition-colors">
+          Inicia sesión aquí
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
