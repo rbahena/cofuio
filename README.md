@@ -2,7 +2,7 @@
 
 Calm productivity web platform built around **Pomodoro** cycles and the **5-Minute Rule**.
 
-See the full V1 product specification in [docs/v1.md](docs/v1.md).
+See the full V1 product specification in [docs/v1.md](docs/v1.md) and the database reference (tables, functions, triggers, RLS) in [docs/database.md](docs/database.md).
 
 ## Stack
 - **Frontend:** Angular 21 (standalone components, signals, SCSS, Calm Studio design system)
