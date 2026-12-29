@@ -1,0 +1,297 @@
+<div class="page">
+  <!-- Navbar -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a routerLink="/" class="nav-brand" aria-label="cofuio home">
+        <app-logo />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#techniques">{{ i18n.t().nav.techniques }}</a>
+        <a href="#how">{{ i18n.t().nav.howItWorks }}</a>
+        <a href="#progress">{{ i18n.t().nav.progress }}</a>
+      </nav>
+
+      <div class="nav-actions">
+        <app-lang-toggle />
+        @if (auth.isAuthenticated()) {
+          <a routerLink="/app" class="btn btn-primary btn-sm">
+            {{ i18n.t().nav.goToApp }}
+          </a>
+        } @else {
+          <a routerLink="/login" class="btn btn-ghost btn-sm hide-xs">
+            {{ i18n.t().nav.signIn }}
+          </a>
+          <a routerLink="/register" class="btn btn-primary btn-sm">
+            {{ i18n.t().nav.getStarted }}
+          </a>
+        }
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge badge-sage">{{ i18n.t().hero.eyebrow }}</span>
+          <h1 class="hero-title">{{ i18n.t().hero.title }}</h1>
+          <p class="hero-subtitle">{{ i18n.t().hero.subtitle }}</p>
+
+          <div class="hero-ctas">
+            <a routerLink="/register" class="btn btn-primary btn-lg">
+              {{ i18n.t().hero.primaryCta }}
+            </a>
+            <a href="#how" class="btn btn-secondary btn-lg">
+              {{ i18n.t().hero.secondaryCta }}
+            </a>
+          </div>
+
+          <p class="hero-note">{{ i18n.t().hero.note }}</p>
+        </div>
+
+        <!-- Static visual preview card (no guest execution) -->
+        <div class="preview-card card" [class.mode-five]="previewMode() === 'five'">
+          <div class="preview-top">
+            <span class="preview-label">{{ i18n.t().hero.previewLabel }}</span>
+            <div class="mode-switch" role="tablist" aria-label="Technique preview">
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="previewMode() === 'pomodoro'"
+                [class.active]="previewMode() === 'pomodoro'"
+                (click)="setPreviewMode('pomodoro')"
+              >
+                {{ i18n.t().hero.previewPomodoro }}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                [attr.aria-selected]="previewMode() === 'five'"
+                [class.active]="previewMode() === 'five'"
+                (click)="setPreviewMode('five')"
+              >
+                {{ i18n.t().hero.previewFiveMin }}
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-task">
+            <span class="task-dot"></span>
+            <div>
+              <span class="task-kicker">{{ i18n.t().hero.previewTaskLabel }}</span>
+              <p class="task-title">{{ i18n.t().hero.previewTask }}</p>
+            </div>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 180 180" aria-hidden="true">
+              <circle class="ring-track" cx="90" cy="90" r="76" />
+              <circle
+                class="ring-progress"
+                cx="90"
+                cy="90"
+                r="76"
+                [attr.stroke-dashoffset]="previewMode() === 'pomodoro' ? 128 : 290"
+              />
+            </svg>
+            <div class="timer-readout">
+              <span class="timer-digits tabular-nums">
+                {{ previewMode() === 'pomodoro' ? '25:00' : '05:00' }}
+              </span>
+              <span class="timer-phase">
+                {{
+                  previewMode() === 'pomodoro'
+                    ? i18n.t().hero.previewPhaseFocus
+                    : i18n.t().hero.previewPhaseFive
+                }}
+              </span>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <div class="preview-stats">
+              <span><strong>{{ i18n.t().hero.statToday }}:</strong> 50 {{ i18n.t().hero.statMin }}</span>
+              <span class="dot-sep">·</span>
+              <span>2 {{ i18n.t().hero.statDone }}</span>
+            </div>
+            <a routerLink="/register" class="preview-link">
+              {{ i18n.t().hero.previewCtaHint }} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{{ i18n.t().philosophy.eyebrow }}</span>
+          <h2 class="section-title">{{ i18n.t().philosophy.title }}</h2>
+          <p class="section-subtitle">{{ i18n.t().philosophy.subtitle }}</p>
+        </div>
+
+        <div class="three-col">
+          @for (item of i18n.t().philosophy.points; track item.title) {
+            <article class="pillar">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Tools -->
+    <section id="techniques" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{{ i18n.t().tools.eyebrow }}</span>
+          <h2 class="section-title">{{ i18n.t().tools.title }}</h2>
+          <p class="section-subtitle">{{ i18n.t().tools.subtitle }}</p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card card">
+            <span class="badge badge-sage">{{ i18n.t().tools.pomodoro.badge }}</span>
+            <h3>{{ i18n.t().tools.pomodoro.title }}</h3>
+            <p class="tool-desc">{{ i18n.t().tools.pomodoro.description }}</p>
+            <p class="tool-meta tabular-nums">{{ i18n.t().tools.pomodoro.meta }}</p>
+            <ul class="check-list sage">
+              @for (bullet of i18n.t().tools.pomodoro.bullets; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          </article>
+
+          <article class="tool-card card">
+            <span class="badge badge-amber">{{ i18n.t().tools.fiveMin.badge }}</span>
+            <h3>{{ i18n.t().tools.fiveMin.title }}</h3>
+            <p class="tool-desc">{{ i18n.t().tools.fiveMin.description }}</p>
+            <p class="tool-meta">{{ i18n.t().tools.fiveMin.meta }}</p>
+            <div class="choice-stack">
+              @for (opt of i18n.t().tools.fiveMin.options; track opt.label) {
+                <div class="choice-item">
+                  <strong>{{ opt.label }}</strong>
+                  <span>{{ opt.detail }}</span>
+                </div>
+              }
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{{ i18n.t().how.eyebrow }}</span>
+          <h2 class="section-title">{{ i18n.t().how.title }}</h2>
+        </div>
+
+        <div class="three-col steps-grid">
+          @for (step of i18n.t().how.steps; track step.num) {
+            <article class="step-card card">
+              <span class="step-num tabular-nums">{{ step.num }}</span>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.body }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress preview -->
+    <section id="progress" class="section section-muted">
+      <div class="container progress-grid">
+        <div>
+          <span class="eyebrow">{{ i18n.t().progress.eyebrow }}</span>
+          <h2 class="section-title">{{ i18n.t().progress.title }}</h2>
+          <p class="section-subtitle">{{ i18n.t().progress.subtitle }}</p>
+          <ul class="check-list sage progress-list">
+            @for (b of i18n.t().progress.bullets; track b) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="summary-card card">
+          <div class="summary-head">
+            <h3>{{ i18n.t().progress.cardTitle }}</h3>
+            <span class="badge badge-neutral">{{ i18n.t().progress.cardBadge }}</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi">
+              <span class="kpi-val tabular-nums">{{ i18n.t().progress.kpi1Value }}</span>
+              <span class="kpi-lbl">{{ i18n.t().progress.kpi1Label }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-val tabular-nums">{{ i18n.t().progress.kpi2Value }}</span>
+              <span class="kpi-lbl">{{ i18n.t().progress.kpi2Label }}</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-val tabular-nums accent-amber">{{ i18n.t().progress.kpi3Value }}</span>
+              <span class="kpi-lbl">{{ i18n.t().progress.kpi3Label }}</span>
+            </div>
+          </div>
+
+          <p class="recent-label">{{ i18n.t().progress.recentLabel }}</p>
+          <div class="recent-list">
+            @for (item of i18n.t().progress.recentItems; track item.title) {
+              <div class="recent-item">
+                <div>
+                  <p class="recent-title">{{ item.title }}</p>
+                  <span class="recent-type">{{ item.type }}</span>
+                </div>
+                <span class="recent-time tabular-nums">{{ item.time }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>{{ i18n.t().cta.title }}</h2>
+          <p>{{ i18n.t().cta.subtitle }}</p>
+          <div class="cta-actions">
+            <a routerLink="/register" class="btn btn-primary btn-lg">
+              {{ i18n.t().cta.primary }}
+            </a>
+            <a routerLink="/login" class="btn btn-secondary btn-lg">
+              {{ i18n.t().cta.secondary }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <app-logo size="sm" />
+        <p>{{ i18n.t().footer.tagline }}</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#techniques">{{ i18n.t().nav.techniques }}</a>
+        <a href="#how">{{ i18n.t().nav.howItWorks }}</a>
+        <a routerLink="/login">{{ i18n.t().nav.signIn }}</a>
+        <a routerLink="/register">{{ i18n.t().nav.getStarted }}</a>
+      </div>
+
+      <div class="footer-right">
+        <app-lang-toggle />
+        <span class="copyright">{{ i18n.t().footer.copyright }}</span>
+      </div>
+    </div>
+  </footer>
+</div>

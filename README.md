@@ -1,0 +1,36 @@
+# cofuio
+
+Calm productivity web platform built around **Pomodoro** cycles and the **5-Minute Rule**.
+
+See the full V1 product specification in [docs/v1.md](docs/v1.md).
+
+## Stack
+- **Frontend:** Angular 21 (standalone components, signals, SCSS, Calm Studio design system)
+- **Backend / Auth / DB:** Supabase (Email/Password + Google OAuth + PostgreSQL with RLS)
+- **Hosting:** Hostinger (static SPA build with `public/.htaccess` fallback)
+- **Languages:** Bilingual (`en` default, `es` toggle)
+
+## Local setup
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure Supabase credentials in:
+   - `src/environments/environment.development.ts`
+   - `src/environments/environment.ts`
+3. Run the database schema in your Supabase SQL Editor:
+   - `supabase/schema.sql`
+4. In Supabase Auth → Providers, enable **Email** and **Google**, and add your local/production `/app` URLs to Redirect URLs.
+5. Start the dev server:
+   ```bash
+   npm start
+   ```
+
+## Production build (Hostinger)
+
+```bash
+npm run build
+```
+
+Upload the contents of `dist/cofuio/browser/` (including `.htaccess`) to your Hostinger `public_html/` directory.
