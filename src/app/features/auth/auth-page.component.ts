@@ -22,7 +22,6 @@ export class AuthPageComponent {
     this.route.snapshot.data['mode'] === 'register' ? 'register' : 'login',
   );
 
-  readonly name = signal('');
   readonly email = signal('');
   readonly password = signal('');
   readonly submitting = signal(false);
@@ -45,7 +44,7 @@ export class AuthPageComponent {
     try {
       const result =
         this.mode() === 'register'
-          ? await this.auth.signUpWithEmail(email, password, this.name())
+          ? await this.auth.signUpWithEmail(email, password)
           : await this.auth.signInWithEmail(email, password);
 
       if (result.error) {

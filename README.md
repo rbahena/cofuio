@@ -16,9 +16,11 @@ See the full V1 product specification in [docs/v1.md](docs/v1.md) and the databa
    ```bash
    npm install
    ```
-2. Configure Supabase credentials in:
-   - `src/environments/environment.development.ts`
-   - `src/environments/environment.ts`
+2. Copy `.env.example` to `.env` (git-ignored) and fill in your Supabase **base Project URL** (without `/rest/v1/`) and **publishable/anon key**:
+   ```bash
+   cp .env.example .env
+   ```
+   `npm start` and `npm run build` automatically generate the git-ignored `src/environments/environment.local.ts` file via `scripts/generate-env.mjs`. No keys are stored in the repository.
 3. Run the database schema in your Supabase SQL Editor:
    - `supabase/schema.sql`
 4. In Supabase Auth → Providers, enable **Email** and **Google**, and add your local/production `/app` URLs to Redirect URLs.

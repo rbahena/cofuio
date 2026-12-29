@@ -50,7 +50,7 @@ export class AuthService {
     return { error: error?.message ?? null };
   }
 
-  async signUpWithEmail(email: string, password: string, name?: string): Promise<AuthResult> {
+  async signUpWithEmail(email: string, password: string): Promise<AuthResult> {
     const client = this.supabase.client;
     if (!client) {
       return { error: 'SUPABASE_NOT_CONFIGURED' };
@@ -59,7 +59,6 @@ export class AuthService {
     const { data, error } = await client.auth.signUp({
       email,
       password,
-      options: name?.trim() ? { data: { full_name: name.trim() } } : undefined,
     });
 
     if (error) {
