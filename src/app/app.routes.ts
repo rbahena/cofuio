@@ -22,6 +22,19 @@ export const routes: Routes = [
       import('./features/auth/auth-page.component').then((m) => m.AuthPageComponent),
   },
   {
+    path: 'forgot-password',
+    canActivate: [guestOnlyGuard],
+    data: { mode: 'forgot' },
+    loadComponent: () =>
+      import('./features/auth/auth-page.component').then((m) => m.AuthPageComponent),
+  },
+  {
+    path: 'reset-password',
+    data: { mode: 'reset' },
+    loadComponent: () =>
+      import('./features/auth/auth-page.component').then((m) => m.AuthPageComponent),
+  },
+  {
     path: 'app',
     canActivate: [authGuard],
     loadComponent: () =>

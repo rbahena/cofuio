@@ -14,6 +14,7 @@ export class AuthService {
   readonly session = signal<Session | null>(null);
   readonly user = computed<User | null>(() => this.session()?.user ?? null);
   readonly isAuthenticated = computed(() => Boolean(this.user()));
+  readonly isPasswordRecovery = signal(false);
   readonly isConfigured = this.supabase.isConfigured;
 
   private readonly readyPromise: Promise<void>;
@@ -32,12 +33,17 @@ export class AuthService {
       return;
     }
 
+    client.auth.onAuthStateChange((event, nextSession) => {
+      this.session.set(nextSession);
+      if (event === 'PASSWORD_RECOVERY') {
+        this.isPasswordRecovery.set(true);
+      } else if (event === 'SIGNED_OUT') {
+        this.isPasswordRecovery.set(false);
+      }
+    });
+
     const { data } = await client.auth.getSession();
     this.session.set(data.session ?? null);
-
-    client.auth.onAuthStateChange((_event, nextSession) => {
-      this.session.set(nextSession);
-    });
   }
 
   async signInWithEmail(email: string, password: string): Promise<AuthResult> {
@@ -88,6 +94,32 @@ export class AuthService {
     return { error: error?.message ?? null };
   }
 
+  async requestPasswordReset(email: string): Promise<AuthResult> {
+    const client = this.supabase.client;
+    if (!client) {
+      return { error: 'SUPABASE_NOT_CONFIGURED' };
+    }
+
+    const redirectTo =
+      typeof window !== 'undefined' ? `${window.location.origin}/reset-password` : undefined;
+
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+    return { error: error?.message ?? null };
+  }
+
+  async updatePassword(newPassword: string): Promise<AuthResult> {
+    const client = this.supabase.client;
+    if (!client) {
+      return { error: 'SUPABASE_NOT_CONFIGURED' };
+    }
+
+    const { error } = await client.auth.updateUser({ password: newPassword });
+    if (!error) {
+      this.isPasswordRecovery.set(false);
+    }
+    return { error: error?.message ?? null };
+  }
+
   async signOut(): Promise<void> {
     const client = this.supabase.client;
     if (!client) {
@@ -95,5 +127,6 @@ export class AuthService {
     }
     await client.auth.signOut();
     this.session.set(null);
+    this.isPasswordRecovery.set(false);
   }
 }

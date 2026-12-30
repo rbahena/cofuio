@@ -110,6 +110,35 @@
   gap: 15px;
 }
 
+.mode-form {
+  margin-top: 22px;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.forgot-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sage);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.state-text {
+  margin-top: 22px;
+}
+
+.state-actions {
+  margin-top: 20px;
+}
+
 .auth-switch {
   margin-top: 22px;
   text-align: center;
