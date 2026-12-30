@@ -44,3 +44,38 @@ export interface UserPreferencesUpdate {
   notifications_enabled?: boolean;
   auto_start_break?: boolean;
 }
+
+export type TaskStatus = 'pending' | 'completed';
+
+export interface Task {
+  id: string;
+  user_id: string;
+  title: string;
+  status: TaskStatus;
+  created_at: string;
+  completed_at: string | null;
+}
+
+export type SessionType = 'pomodoro' | 'five_min_rule' | 'free';
+export type SessionStatus = 'completed' | 'cancelled';
+
+export interface FocusSession {
+  id: string;
+  user_id: string;
+  task_id: string | null;
+  session_type: SessionType;
+  target_duration_sec: number;
+  actual_duration_sec: number;
+  paused_duration_sec: number;
+  status: SessionStatus;
+  continued_after: boolean | null;
+  timezone: string | null;
+  started_at: string;
+  ended_at: string | null;
+}
+
+export interface DailySummary {
+  focusedMinutes: number;
+  pomodorosCompleted: number;
+  fiveMinStarted: number;
+}

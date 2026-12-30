@@ -1,0 +1,264 @@
+.pomo-page {
+  min-height: 100vh;
+}
+
+.pomo-main {
+  max-width: 680px;
+  padding: 28px 24px 64px;
+}
+
+.pomo-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+}
+
+.back-link,
+.settings-link {
+  color: var(--text-secondary);
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.pomo-shell {
+  --ring-color: var(--sage);
+  padding: 36px 32px 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.phase-break {
+    --ring-color: #5b8278;
+  }
+}
+
+.phase-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  gap: 4px;
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+
+    &:hover:not(.active) {
+      color: var(--text);
+    }
+
+    &.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+  }
+}
+
+.cycle-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cycle-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.cycle-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background-color 0.2s ease;
+
+  &.filled {
+    background: var(--sage);
+  }
+}
+
+.ring-wrap {
+  position: relative;
+  width: 264px;
+  height: 264px;
+  margin: 26px 0;
+  display: grid;
+  place-items: center;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--surface-muted);
+  stroke-width: 10;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--ring-color);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease;
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-digits {
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.phase-caption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.primary-ctrl {
+  min-width: 148px;
+}
+
+.task-picker {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.notice {
+  margin-top: 18px;
+  width: 100%;
+  max-width: 420px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notice-sage {
+  background: var(--sage-soft);
+  border: 1px solid var(--sage-border);
+  color: var(--sage);
+}
+
+.notice-error {
+  background: var(--danger-soft);
+  border: 1px solid #e6c2bd;
+  color: var(--danger);
+}
+
+.dismiss {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.running-hint {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.mini-stats {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+.sep {
+  color: var(--border-strong);
+}
+
+@media (max-width: 520px) {
+  .pomo-main {
+    padding: 20px 16px 48px;
+  }
+
+  .pomo-shell {
+    padding: 26px 18px 22px;
+  }
+
+  .phase-tabs button {
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+
+  .ring-wrap {
+    width: 228px;
+    height: 228px;
+  }
+
+  .timer-digits {
+    font-size: 46px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .primary-ctrl {
+    order: -1;
+    width: 100%;
+  }
+}

@@ -41,6 +41,12 @@ export const routes: Routes = [
       import('./features/workspace/workspace.component').then((m) => m.WorkspaceComponent),
   },
   {
+    path: 'app/pomodoro',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/pomodoro/pomodoro.component').then((m) => m.PomodoroComponent),
+  },
+  {
     path: 'app/settings',
     canActivate: [authGuard],
     loadComponent: () =>

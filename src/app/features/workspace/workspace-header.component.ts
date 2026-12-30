@@ -22,6 +22,9 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
             >
               {{ i18n.t().appShell.navDashboard }}
             </a>
+            <a routerLink="/app/pomodoro" routerLinkActive="active">
+              {{ i18n.t().appShell.navPomodoro }}
+            </a>
             <a routerLink="/app/settings" routerLinkActive="active">
               {{ i18n.t().appShell.navSettings }}
             </a>

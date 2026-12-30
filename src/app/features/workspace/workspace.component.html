@@ -1,0 +1,185 @@
+<div class="ws">
+  <app-workspace-header />
+
+  <main class="container ws-main">
+    <!-- Header -->
+    <div class="ws-head">
+      <div>
+        <span class="badge badge-sage">{{ i18n.t().dashboard.eyebrow }}</span>
+        <h1>{{ greetingText() }}</h1>
+        <p>{{ i18n.t().dashboard.subtitle }}</p>
+      </div>
+      <a routerLink="/app/settings" class="btn btn-secondary btn-sm">
+        {{ i18n.t().dashboard.settingsLink }}
+      </a>
+    </div>
+
+    <!-- Daily summary KPIs -->
+    <section class="kpi-section" [attr.aria-label]="i18n.t().dashboard.summaryTitle">
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">{{ i18n.t().dashboard.focusedMinLabel }}</span>
+          <strong class="kpi-value tabular-nums sage">{{ summary().focusedMinutes }}</strong>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">{{ i18n.t().dashboard.pomodorosLabel }}</span>
+          <strong class="kpi-value tabular-nums sage">{{ summary().pomodorosCompleted }}</strong>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">{{ i18n.t().dashboard.fiveMinLabel }}</span>
+          <strong class="kpi-value tabular-nums amber">{{ summary().fiveMinStarted }}</strong>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main 2-column dashboard -->
+    <div class="dash-grid">
+      <!-- Left column: Quick start + Today's sessions -->
+      <div class="dash-col">
+        <section class="section-block">
+          <h2 class="block-title">{{ i18n.t().dashboard.quickStartTitle }}</h2>
+          <div class="quick-grid">
+            <a routerLink="/app/pomodoro" class="card quick-card quick-sage quick-link">
+              <div class="quick-top">
+                <span class="badge badge-sage">{{ i18n.t().dashboard.pomodoroBadge }}</span>
+                <span class="quick-time tabular-nums">{{ pomodoroMin() }}:00</span>
+              </div>
+              <h3>{{ i18n.t().dashboard.pomodoroTitle }}</h3>
+              <p class="quick-meta tabular-nums">
+                {{ pomodoroMin() }} {{ i18n.t().dashboard.pomodoroMetaSuffix }} ·
+                {{ shortBreakMin() }} {{ i18n.t().dashboard.breakMetaSuffix }}
+              </p>
+              <span class="quick-cta sage">{{ i18n.t().dashboard.openPomodoro }} →</span>
+            </a>
+
+            <article class="card quick-card quick-amber">
+              <div class="quick-top">
+                <span class="badge badge-amber">{{ i18n.t().dashboard.fiveMinBadge }}</span>
+                <span class="quick-time tabular-nums amber">05:00</span>
+              </div>
+              <h3>{{ i18n.t().dashboard.fiveMinTitle }}</h3>
+              <p class="quick-meta">{{ i18n.t().dashboard.fiveMinMeta }}</p>
+              <span class="quick-hint">{{ i18n.t().dashboard.comingNextHint }}</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="card panel-card">
+          <h2 class="block-title">{{ i18n.t().dashboard.recentTitle }}</h2>
+
+          @if (sessionsService.error()) {
+            <p class="inline-error">{{ sessionsService.error() }}</p>
+          } @else if (todaySessions().length === 0) {
+            <p class="empty-text">{{ i18n.t().dashboard.recentEmpty }}</p>
+          } @else {
+            <ul class="session-list">
+              @for (session of todaySessions(); track session.id) {
+                <li class="session-item">
+                  <div>
+                    <span class="session-type">{{ sessionTypeLabel(session) }}</span>
+                    <span
+                      class="session-status"
+                      [class.done]="session.status === 'completed'"
+                    >
+                      {{ sessionStatusLabel(session) }}
+                    </span>
+                  </div>
+                  <span class="session-dur tabular-nums">
+                    {{ formatDuration(session.actual_duration_sec) }}
+                  </span>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+
+      <!-- Right column: Quick tasks of the day -->
+      <section class="card panel-card tasks-panel">
+        <div class="tasks-head">
+          <h2 class="block-title">{{ i18n.t().dashboard.tasksTitle }}</h2>
+          <p class="tasks-sub">{{ i18n.t().dashboard.tasksSubtitle }}</p>
+        </div>
+
+        <form class="task-form" (ngSubmit)="onAddTask()">
+          <input
+            class="field-input"
+            type="text"
+            name="newTaskTitle"
+            maxlength="200"
+            [placeholder]="i18n.t().dashboard.taskPlaceholder"
+            [ngModel]="newTaskTitle()"
+            (ngModelChange)="newTaskTitle.set($event)"
+          />
+          <button type="submit" class="btn btn-primary" [disabled]="taskSubmitting()">
+            {{ i18n.t().dashboard.addTaskBtn }}
+          </button>
+        </form>
+
+        @if (taskError()) {
+          <p class="inline-error" role="alert">{{ taskError() }}</p>
+        }
+        @if (tasksService.error()) {
+          <p class="inline-error" role="alert">{{ tasksService.error() }}</p>
+        }
+
+        @if (tasksService.tasks().length === 0 && !tasksService.loading()) {
+          <p class="empty-text">{{ i18n.t().dashboard.tasksEmpty }}</p>
+        } @else {
+          <ul class="task-list">
+            @for (task of tasksService.pendingTasks(); track task.id) {
+              <li class="task-item">
+                <button
+                  type="button"
+                  class="task-check"
+                  [attr.aria-label]="task.title"
+                  (click)="onToggleTask(task)"
+                ></button>
+                <span class="task-title">{{ task.title }}</span>
+                <button
+                  type="button"
+                  class="task-del"
+                  [attr.aria-label]="i18n.t().dashboard.deleteTaskAria"
+                  (click)="onDeleteTask(task.id)"
+                >
+                  ×
+                </button>
+              </li>
+            }
+          </ul>
+
+          @if (tasksService.completedTasks().length > 0) {
+            <div class="completed-block">
+              <span class="completed-label">
+                {{ i18n.t().dashboard.completedLabel }} ({{ tasksService.completedTasks().length }})
+              </span>
+              <ul class="task-list">
+                @for (task of tasksService.completedTasks().slice(0, 5); track task.id) {
+                  <li class="task-item completed">
+                    <button
+                      type="button"
+                      class="task-check checked"
+                      [attr.aria-label]="task.title"
+                      (click)="onToggleTask(task)"
+                    >
+                      ✓
+                    </button>
+                    <span class="task-title">{{ task.title }}</span>
+                    <button
+                      type="button"
+                      class="task-del"
+                      [attr.aria-label]="i18n.t().dashboard.deleteTaskAria"
+                      (click)="onDeleteTask(task.id)"
+                    >
+                      ×
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        }
+      </section>
+    </div>
+  </main>
+</div>

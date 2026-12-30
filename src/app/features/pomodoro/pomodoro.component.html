@@ -1,0 +1,162 @@
+<div class="pomo-page">
+  <app-workspace-header />
+
+  <main class="container pomo-main">
+    <div class="pomo-top-row">
+      <a routerLink="/app" class="back-link">← {{ i18n.t().pomodoro.backToDashboard }}</a>
+      <a routerLink="/app/settings" class="settings-link">
+        {{ i18n.t().pomodoro.settingsLink }}
+      </a>
+    </div>
+
+    <div class="pomo-shell card" [class.phase-break]="pomodoro.phase() !== 'focus'">
+      <!-- Phase tabs -->
+      <div class="phase-tabs" role="tablist" aria-label="Pomodoro phases">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="pomodoro.phase() === 'focus'"
+          [class.active]="pomodoro.phase() === 'focus'"
+          (click)="selectPhase('focus')"
+        >
+          {{ i18n.t().pomodoro.phaseFocus }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="pomodoro.phase() === 'short_break'"
+          [class.active]="pomodoro.phase() === 'short_break'"
+          (click)="selectPhase('short_break')"
+        >
+          {{ i18n.t().pomodoro.phaseShortBreak }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="pomodoro.phase() === 'long_break'"
+          [class.active]="pomodoro.phase() === 'long_break'"
+          (click)="selectPhase('long_break')"
+        >
+          {{ i18n.t().pomodoro.phaseLongBreak }}
+        </button>
+      </div>
+
+      <!-- Cycle indicator -->
+      <div class="cycle-row">
+        <span class="cycle-label tabular-nums">
+          {{ i18n.t().pomodoro.cycleLabel }} {{ pomodoro.currentCycleNumber() }}
+          {{ i18n.t().pomodoro.ofLabel }} {{ pomodoro.cyclesBeforeLongBreak() }}
+        </span>
+        <div class="cycle-dots" aria-hidden="true">
+          @for (done of cycleDots(); track $index) {
+            <span class="dot" [class.filled]="done"></span>
+          }
+        </div>
+      </div>
+
+      <!-- Circular timer -->
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="ring-track" cx="130" cy="130" r="112" />
+          <circle
+            class="ring-progress"
+            cx="130"
+            cy="130"
+            r="112"
+            [attr.stroke-dasharray]="ringCircumference"
+            [attr.stroke-dashoffset]="dashOffset()"
+          />
+        </svg>
+        <div class="ring-center">
+          <span class="timer-digits tabular-nums" aria-live="off">
+            {{ pomodoro.formattedTime() }}
+          </span>
+          <span class="phase-caption">
+            @if (pomodoro.phase() === 'focus') {
+              {{ i18n.t().pomodoro.phaseFocus }}
+            } @else if (pomodoro.phase() === 'short_break') {
+              {{ i18n.t().pomodoro.phaseShortBreak }}
+            } @else {
+              {{ i18n.t().pomodoro.phaseLongBreak }}
+            }
+          </span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="pomodoro.status() === 'idle'"
+          (click)="onReset()"
+        >
+          {{ i18n.t().pomodoro.resetBtn }}
+        </button>
+
+        <button type="button" class="btn btn-primary btn-lg primary-ctrl" (click)="onPrimaryAction()">
+          @if (pomodoro.status() === 'running') {
+            {{ i18n.t().pomodoro.pauseBtn }}
+          } @else if (pomodoro.status() === 'paused') {
+            {{ i18n.t().pomodoro.resumeBtn }}
+          } @else {
+            {{ i18n.t().pomodoro.startBtn }}
+          }
+        </button>
+
+        <button type="button" class="btn btn-secondary" (click)="onSkip()">
+          {{ i18n.t().pomodoro.skipBtn }}
+        </button>
+      </div>
+
+      <!-- Optional linked task -->
+      <div class="task-picker">
+        <label class="field-label" for="pomo-task">
+          {{ i18n.t().pomodoro.taskLabel }}
+        </label>
+        <select
+          id="pomo-task"
+          class="field-input"
+          [ngModel]="pomodoro.selectedTaskId() ?? ''"
+          (ngModelChange)="onTaskChange($event)"
+        >
+          <option value="">{{ i18n.t().pomodoro.noTaskOption }}</option>
+          @for (task of tasksService.pendingTasks(); track task.id) {
+            <option [value]="task.id">{{ task.title }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Status / error notices -->
+      @if (pomodoro.statusMessage()) {
+        <div class="notice notice-sage" role="status">
+          <span>{{ pomodoro.statusMessage() }}</span>
+          <button type="button" class="dismiss" (click)="pomodoro.clearMessage()" aria-label="Dismiss">
+            ×
+          </button>
+        </div>
+      }
+
+      @if (pomodoro.saveError()) {
+        <div class="notice notice-error" role="alert">
+          {{ pomodoro.saveError() }}
+        </div>
+      }
+
+      <p class="running-hint">{{ i18n.t().pomodoro.runningHint }}</p>
+    </div>
+
+    <!-- Subtle mini stats footer -->
+    <div class="mini-stats">
+      <span>
+        {{ i18n.t().pomodoro.todayFocusLabel }}:
+        <strong class="tabular-nums">{{ sessionsService.dailySummary().focusedMinutes }}m</strong>
+      </span>
+      <span class="sep">·</span>
+      <span>
+        {{ i18n.t().pomodoro.todayPomodorosLabel }}:
+        <strong class="tabular-nums">{{ sessionsService.dailySummary().pomodorosCompleted }}</strong>
+      </span>
+    </div>
+  </main>
+</div>
