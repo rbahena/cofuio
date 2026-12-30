@@ -41,6 +41,12 @@ export const routes: Routes = [
       import('./features/workspace/workspace.component').then((m) => m.WorkspaceComponent),
   },
   {
+    path: 'app/settings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/settings/settings.component').then((m) => m.SettingsComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

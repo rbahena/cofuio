@@ -1,32 +1,20 @@
-import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../core/auth/auth.service';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { I18nService } from '../../core/i18n/i18n.service';
-import { LogoComponent } from '../../shared/components/logo/logo.component';
-import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-toggle.component';
+import { UserDataService } from '../../core/user/user-data.service';
+import { WorkspaceHeaderComponent } from './workspace-header.component';
 
 @Component({
   selector: 'app-workspace',
-  imports: [RouterLink, LogoComponent, LangToggleComponent],
+  imports: [RouterLink, WorkspaceHeaderComponent],
   template: `
     <div class="ws">
-      <header class="ws-header">
-        <div class="container ws-nav">
-          <a routerLink="/app"><app-logo size="sm" /></a>
-          <div class="ws-actions">
-            <span class="ws-email">{{ auth.user()?.email }}</span>
-            <app-lang-toggle />
-            <button type="button" class="btn btn-secondary btn-sm" (click)="logout()">
-              {{ i18n.t().appShell.signOut }}
-            </button>
-          </div>
-        </div>
-      </header>
+      <app-workspace-header />
 
       <main class="container ws-main">
         <div class="ws-head">
           <span class="badge badge-sage">{{ i18n.t().appShell.comingNextBadge }}</span>
-          <h1>{{ i18n.t().appShell.greeting }}</h1>
+          <h1>{{ greetingText() }}</h1>
           <p>{{ i18n.t().appShell.workspaceTitle }}</p>
         </div>
 
@@ -51,6 +39,11 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
             <h2>{{ i18n.t().appShell.historyCardTitle }}</h2>
             <p>{{ i18n.t().appShell.historyCardBody }}</p>
           </article>
+          <a routerLink="/app/settings" class="card ws-card ws-card-link">
+            <span class="accent-bar sage"></span>
+            <h2>{{ i18n.t().appShell.settingsCardTitle }}</h2>
+            <p>{{ i18n.t().appShell.settingsCardBody }}</p>
+          </a>
         </div>
       </main>
     </div>
@@ -60,32 +53,8 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
       min-height: 100vh;
     }
 
-    .ws-header {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .ws-nav {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .ws-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ws-email {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
     .ws-main {
-      padding: 56px 24px;
+      padding: 48px 24px 72px;
     }
 
     .ws-head {
@@ -123,6 +92,15 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
       }
     }
 
+    .ws-card-link {
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+
+      &:hover {
+        border-color: var(--sage-border);
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
     .accent-bar {
       display: block;
       width: 36px;
@@ -144,19 +122,16 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
       .ws-grid {
         grid-template-columns: 1fr;
       }
-      .ws-email {
-        display: none;
-      }
     }
   `,
 })
 export class WorkspaceComponent {
-  readonly auth = inject(AuthService);
   readonly i18n = inject(I18nService);
-  private readonly router = inject(Router);
+  private readonly userData = inject(UserDataService);
 
-  async logout(): Promise<void> {
-    await this.auth.signOut();
-    await this.router.navigate(['/']);
-  }
+  readonly greetingText = computed(() => {
+    const name = this.userData.profile()?.display_name?.trim();
+    const base = this.i18n.t().appShell.greeting;
+    return name ? `${name} — ${base}` : base;
+  });
 }

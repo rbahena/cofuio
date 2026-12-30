@@ -1,0 +1,259 @@
+<div class="settings-page">
+  <app-workspace-header />
+
+  <main class="container settings-main">
+    <div class="settings-head">
+      <h1>{{ i18n.t().settings.title }}</h1>
+      <p>{{ i18n.t().settings.subtitle }}</p>
+    </div>
+
+    @if (userData.loading() && !userData.preferences()) {
+      <div class="card loading-card">
+        <p>{{ i18n.t().settings.loading }}</p>
+      </div>
+    } @else {
+      @if (errorMessage()) {
+        <div class="notice notice-error" role="alert">{{ errorMessage() }}</div>
+      }
+
+      @if (successMessage()) {
+        <div class="notice notice-sage" role="status">{{ successMessage() }}</div>
+      }
+
+      @if (userData.error()) {
+        <div class="notice notice-error" role="alert">{{ userData.error() }}</div>
+      }
+
+      <form class="settings-stack" (ngSubmit)="onSave()">
+        <!-- Basic profile -->
+        <section class="card section-card">
+          <div class="section-meta">
+            <h2>{{ i18n.t().settings.profileSectionTitle }}</h2>
+            <p>{{ i18n.t().settings.profileSectionSubtitle }}</p>
+          </div>
+
+          <div class="profile-row">
+            <div class="avatar" aria-hidden="true">
+              @if (avatarUrl()) {
+                <img [src]="avatarUrl()" alt="" referrerpolicy="no-referrer" />
+              } @else {
+                <span>{{ initials() }}</span>
+              }
+            </div>
+            <div class="email-readonly">
+              <span class="field-label">{{ i18n.t().settings.emailLabel }}</span>
+              <p>{{ auth.user()?.email }}</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.displayNameLabel }}</span>
+              <input
+                class="field-input"
+                type="text"
+                name="displayName"
+                [placeholder]="i18n.t().settings.displayNamePlaceholder"
+                [ngModel]="displayName()"
+                (ngModelChange)="displayName.set($event)"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.fullNameLabel }}</span>
+              <input
+                class="field-input"
+                type="text"
+                name="fullName"
+                [placeholder]="i18n.t().settings.fullNamePlaceholder"
+                [ngModel]="fullName()"
+                (ngModelChange)="fullName.set($event)"
+              />
+            </label>
+          </div>
+
+          <label class="field tz-field">
+            <span class="field-label">{{ i18n.t().settings.timezoneLabel }}</span>
+            <input
+              class="field-input tabular-nums"
+              type="text"
+              name="timezone"
+              [placeholder]="i18n.t().settings.timezonePlaceholder"
+              [ngModel]="timezone()"
+              (ngModelChange)="timezone.set($event)"
+            />
+            <span class="field-hint">{{ i18n.t().settings.timezoneHint }}</span>
+          </label>
+        </section>
+
+        <!-- Language -->
+        <section class="card section-card">
+          <div class="section-meta">
+            <h2>{{ i18n.t().settings.languageSectionTitle }}</h2>
+            <p>{{ i18n.t().settings.languageSectionSubtitle }}</p>
+          </div>
+
+          <div class="lang-choices" role="radiogroup" [attr.aria-label]="i18n.t().settings.languageSectionTitle">
+            <button
+              type="button"
+              class="lang-option"
+              role="radio"
+              [attr.aria-checked]="language() === 'en'"
+              [class.active]="language() === 'en'"
+              (click)="language.set('en')"
+            >
+              <span class="lang-code tabular-nums">EN</span>
+              <span class="lang-name">{{ i18n.t().settings.langEn }}</span>
+            </button>
+
+            <button
+              type="button"
+              class="lang-option"
+              role="radio"
+              [attr.aria-checked]="language() === 'es'"
+              [class.active]="language() === 'es'"
+              (click)="language.set('es')"
+            >
+              <span class="lang-code tabular-nums">ES</span>
+              <span class="lang-name">{{ i18n.t().settings.langEs }}</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Pomodoro defaults -->
+        <section class="card section-card">
+          <div class="section-meta">
+            <h2>{{ i18n.t().settings.pomodoroSectionTitle }}</h2>
+            <p>{{ i18n.t().settings.pomodoroSectionSubtitle }}</p>
+          </div>
+
+          <div class="form-grid-4">
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.pomodoroMinLabel }}</span>
+              <input
+                class="field-input tabular-nums"
+                type="number"
+                name="pomodoroMin"
+                min="1"
+                max="120"
+                required
+                [ngModel]="pomodoroMin()"
+                (ngModelChange)="pomodoroMin.set($event)"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.shortBreakMinLabel }}</span>
+              <input
+                class="field-input tabular-nums"
+                type="number"
+                name="shortBreakMin"
+                min="1"
+                max="60"
+                required
+                [ngModel]="shortBreakMin()"
+                (ngModelChange)="shortBreakMin.set($event)"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.longBreakMinLabel }}</span>
+              <input
+                class="field-input tabular-nums"
+                type="number"
+                name="longBreakMin"
+                min="1"
+                max="90"
+                required
+                [ngModel]="longBreakMin()"
+                (ngModelChange)="longBreakMin.set($event)"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field-label">{{ i18n.t().settings.cyclesLabel }}</span>
+              <input
+                class="field-input tabular-nums"
+                type="number"
+                name="cycles"
+                min="1"
+                max="12"
+                required
+                [ngModel]="cyclesBeforeLongBreak()"
+                (ngModelChange)="cyclesBeforeLongBreak.set($event)"
+              />
+            </label>
+          </div>
+        </section>
+
+        <!-- Alerts & flow -->
+        <section class="card section-card">
+          <div class="section-meta">
+            <h2>{{ i18n.t().settings.alertsSectionTitle }}</h2>
+            <p>{{ i18n.t().settings.alertsSectionSubtitle }}</p>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div>
+                <strong>{{ i18n.t().settings.soundLabel }}</strong>
+                <span>{{ i18n.t().settings.soundHint }}</span>
+              </div>
+              <input
+                type="checkbox"
+                class="switch"
+                name="soundEnabled"
+                [ngModel]="soundEnabled()"
+                (ngModelChange)="soundEnabled.set($event)"
+              />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>{{ i18n.t().settings.notificationsLabel }}</strong>
+                <span>
+                  {{ i18n.t().settings.notificationsHint }}
+                  @if (notificationPermission() === 'denied') {
+                    · <em>{{ i18n.t().settings.notifDenied }}</em>
+                  } @else if (notificationPermission() === 'unsupported') {
+                    · <em>{{ i18n.t().settings.notifUnsupported }}</em>
+                  } @else if (notificationPermission() === 'granted' && notificationsEnabled()) {
+                    · <em>{{ i18n.t().settings.notifGranted }}</em>
+                  }
+                </span>
+              </div>
+              <input
+                type="checkbox"
+                class="switch"
+                name="notificationsEnabled"
+                [disabled]="notificationPermission() === 'unsupported'"
+                [ngModel]="notificationsEnabled()"
+                (ngModelChange)="onToggleNotifications($event)"
+              />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>{{ i18n.t().settings.autoStartBreakLabel }}</strong>
+                <span>{{ i18n.t().settings.autoStartBreakHint }}</span>
+              </div>
+              <input
+                type="checkbox"
+                class="switch"
+                name="autoStartBreak"
+                [ngModel]="autoStartBreak()"
+                (ngModelChange)="autoStartBreak.set($event)"
+              />
+            </label>
+          </div>
+        </section>
+
+        <div class="save-bar">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="saving()">
+            {{ saving() ? i18n.t().settings.saving : i18n.t().settings.saveButton }}
+          </button>
+        </div>
+      </form>
+    }
+  </main>
+</div>
