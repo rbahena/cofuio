@@ -47,6 +47,24 @@ export const routes: Routes = [
       import('./features/pomodoro/pomodoro.component').then((m) => m.PomodoroComponent),
   },
   {
+    path: 'app/five-min',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/five-min/five-min.component').then((m) => m.FiveMinComponent),
+  },
+  {
+    path: 'app/tasks',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/tasks/tasks.component').then((m) => m.TasksComponent),
+  },
+  {
+    path: 'app/history',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/history/history.component').then((m) => m.HistoryComponent),
+  },
+  {
     path: 'app/settings',
     canActivate: [authGuard],
     loadComponent: () =>

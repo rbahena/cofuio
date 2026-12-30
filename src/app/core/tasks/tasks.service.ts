@@ -4,6 +4,7 @@ import { SupabaseService } from '../supabase/supabase.service';
 import { Task } from '../models/database.types';
 
 export interface TaskResult {
+  data?: Task | null;
   error: string | null;
 }
 
@@ -96,8 +97,9 @@ export class TasksService {
       return { error: error.message };
     }
 
-    this.tasks.update((list) => [data as Task, ...list]);
-    return { error: null };
+    const created = data as Task;
+    this.tasks.update((list) => [created, ...list]);
+    return { data: created, error: null };
   }
 
   async toggleTask(task: Task): Promise<TaskResult> {
@@ -126,6 +128,33 @@ export class TasksService {
     const updated = data as Task;
     this.tasks.update((list) => list.map((t) => (t.id === updated.id ? updated : t)));
     return { error: null };
+  }
+
+  async updateTaskTitle(taskId: string, title: string): Promise<TaskResult> {
+    const client = this.supabase.client;
+    const trimmed = title.trim();
+
+    if (!client) {
+      return { error: 'Not authenticated' };
+    }
+    if (!trimmed || trimmed.length > 200) {
+      return { error: 'INVALID_TITLE' };
+    }
+
+    const { data, error } = await client
+      .from('tasks')
+      .update({ title: trimmed })
+      .eq('id', taskId)
+      .select('*')
+      .single();
+
+    if (error) {
+      return { error: error.message };
+    }
+
+    const updated = data as Task;
+    this.tasks.update((list) => list.map((t) => (t.id === updated.id ? updated : t)));
+    return { data: updated, error: null };
   }
 
   async deleteTask(taskId: string): Promise<TaskResult> {

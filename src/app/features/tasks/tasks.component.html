@@ -1,0 +1,150 @@
+<div class="tasks-page">
+  <app-workspace-header />
+
+  <main class="container tasks-main">
+    <div class="top-row">
+      <a routerLink="/app" class="back-link">← {{ i18n.t().tasks.backToDashboard }}</a>
+    </div>
+
+    <div class="tasks-head">
+      <h1>{{ i18n.t().tasks.title }}</h1>
+      <p>{{ i18n.t().tasks.subtitle }}</p>
+    </div>
+
+    <section class="card tasks-card">
+      <form class="add-form" (ngSubmit)="onAdd()">
+        <input
+          class="field-input"
+          type="text"
+          name="newTitle"
+          maxlength="200"
+          [placeholder]="i18n.t().tasks.placeholder"
+          [ngModel]="newTitle()"
+          (ngModelChange)="newTitle.set($event)"
+        />
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+          {{ i18n.t().tasks.addBtn }}
+        </button>
+      </form>
+
+      @if (errorMessage()) {
+        <div class="notice-error" role="alert">{{ errorMessage() }}</div>
+      }
+      @if (tasksService.error()) {
+        <div class="notice-error" role="alert">{{ tasksService.error() }}</div>
+      }
+
+      <!-- Filters -->
+      <div class="filter-tabs" role="tablist" aria-label="Task filters">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="filter() === 'pending'"
+          [class.active]="filter() === 'pending'"
+          (click)="filter.set('pending')"
+        >
+          {{ i18n.t().tasks.filterPending }}
+          <span class="count tabular-nums">{{ tasksService.pendingTasks().length }}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="filter() === 'completed'"
+          [class.active]="filter() === 'completed'"
+          (click)="filter.set('completed')"
+        >
+          {{ i18n.t().tasks.filterCompleted }}
+          <span class="count tabular-nums">{{ tasksService.completedTasks().length }}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="filter() === 'all'"
+          [class.active]="filter() === 'all'"
+          (click)="filter.set('all')"
+        >
+          {{ i18n.t().tasks.filterAll }}
+          <span class="count tabular-nums">{{ tasksService.tasks().length }}</span>
+        </button>
+      </div>
+
+      @if (filteredTasks().length === 0 && !tasksService.loading()) {
+        <p class="empty-text">{{ emptyMessage() }}</p>
+      } @else {
+        <ul class="task-list">
+          @for (task of filteredTasks(); track task.id) {
+            <li class="task-row" [class.completed]="task.status === 'completed'">
+              @if (editingId() === task.id) {
+                <form class="edit-form" (ngSubmit)="saveEdit(task.id)">
+                  <input
+                    class="field-input"
+                    type="text"
+                    name="editingTitle"
+                    maxlength="200"
+                    [ngModel]="editingTitle()"
+                    (ngModelChange)="editingTitle.set($event)"
+                    (keydown.escape)="cancelEdit()"
+                  />
+                  <button type="submit" class="btn btn-primary btn-sm">
+                    {{ i18n.t().tasks.saveBtn }}
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="cancelEdit()">
+                    {{ i18n.t().tasks.cancelBtn }}
+                  </button>
+                </form>
+              } @else {
+                <button
+                  type="button"
+                  class="task-check"
+                  [class.checked]="task.status === 'completed'"
+                  [attr.aria-label]="task.title"
+                  (click)="onToggle(task)"
+                >
+                  @if (task.status === 'completed') {
+                    ✓
+                  }
+                </button>
+
+                <div class="task-content">
+                  <span class="task-title">{{ task.title }}</span>
+                  @if (taskFocusedLabel(task.id); as focused) {
+                    <span class="badge badge-sage time-badge tabular-nums">
+                      {{ focused }} {{ i18n.t().tasks.focusedSuffix }}
+                    </span>
+                  }
+                </div>
+
+                <div class="row-actions">
+                  @if (task.status === 'pending') {
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm"
+                      (click)="onFocusTask(task.id)"
+                    >
+                      {{ i18n.t().tasks.focusAction }}
+                    </button>
+                  }
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    (click)="startEdit(task)"
+                  >
+                    {{ i18n.t().tasks.editBtn }}
+                  </button>
+                  <button
+                    type="button"
+                    class="task-del"
+                    [attr.aria-label]="i18n.t().tasks.deleteAria"
+                    (click)="onDelete(task.id)"
+                  >
+                    ×
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </main>
+</div>

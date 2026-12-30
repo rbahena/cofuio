@@ -25,6 +25,15 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
             <a routerLink="/app/pomodoro" routerLinkActive="active">
               {{ i18n.t().appShell.navPomodoro }}
             </a>
+            <a routerLink="/app/five-min" routerLinkActive="active">
+              {{ i18n.t().appShell.navFiveMin }}
+            </a>
+            <a routerLink="/app/tasks" routerLinkActive="active">
+              {{ i18n.t().appShell.navTasks }}
+            </a>
+            <a routerLink="/app/history" routerLinkActive="active">
+              {{ i18n.t().appShell.navHistory }}
+            </a>
             <a routerLink="/app/settings" routerLinkActive="active">
               {{ i18n.t().appShell.navSettings }}
             </a>
@@ -62,20 +71,29 @@ import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-to
     .ws-left {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
+      min-width: 0;
+      flex: 1;
     }
 
     .ws-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
 
       a {
-        padding: 6px 12px;
+        padding: 6px 11px;
         border-radius: var(--radius-sm);
-        font-size: 14px;
+        font-size: 13.5px;
         font-weight: 500;
         color: var(--text-secondary);
+        white-space: nowrap;
         transition: background-color 0.15s ease, color 0.15s ease;
 
         &:hover {

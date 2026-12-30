@@ -1,0 +1,196 @@
+<div class="five-page">
+  <app-workspace-header />
+
+  <main class="container five-main">
+    <div class="top-row">
+      <a routerLink="/app" class="back-link">← {{ i18n.t().fiveMin.backToDashboard }}</a>
+    </div>
+
+    <div class="five-shell card" [class.mode-free]="isFreeMode()">
+      @if (fiveMin.statusMessage()) {
+        <div class="notice notice-sage" role="status">
+          <span>{{ fiveMin.statusMessage() }}</span>
+          <button type="button" class="dismiss" (click)="fiveMin.clearMessage()" aria-label="Dismiss">
+            ×
+          </button>
+        </div>
+      }
+
+      @if (fiveMin.saveError()) {
+        <div class="notice notice-error" role="alert">{{ fiveMin.saveError() }}</div>
+      }
+
+      <!-- STAGE 1: Setup -->
+      @if (fiveMin.stage() === 'setup') {
+        <span class="badge badge-amber">{{ i18n.t().fiveMin.badge }}</span>
+        <h1>{{ i18n.t().fiveMin.title }}</h1>
+        <p class="subtitle">{{ i18n.t().fiveMin.subtitle }}</p>
+
+        <form class="setup-form" (ngSubmit)="onStart()">
+          <label class="field">
+            <span class="field-label">{{ i18n.t().fiveMin.step1Title }}</span>
+            <input
+              class="field-input"
+              type="text"
+              name="newTaskTitle"
+              maxlength="200"
+              [placeholder]="i18n.t().fiveMin.newTaskPlaceholder"
+              [ngModel]="newTaskTitle()"
+              (ngModelChange)="newTaskTitle.set($event)"
+            />
+          </label>
+
+          @if (tasksService.pendingTasks().length > 0 && !newTaskTitle().trim()) {
+            <label class="field">
+              <span class="field-label">{{ i18n.t().fiveMin.orPickExisting }}</span>
+              <select
+                class="field-input"
+                name="selectedTaskId"
+                [ngModel]="selectedTaskId()"
+                (ngModelChange)="selectedTaskId.set($event)"
+              >
+                <option value="">{{ i18n.t().fiveMin.noTaskSelected }}</option>
+                @for (task of tasksService.pendingTasks(); track task.id) {
+                  <option [value]="task.id">{{ task.title }}</option>
+                }
+              </select>
+            </label>
+          }
+
+          <button type="submit" class="btn btn-amber btn-lg btn-block" [disabled]="starting()">
+            {{ i18n.t().fiveMin.startBtn }}
+          </button>
+        </form>
+      }
+
+      <!-- STAGE 2 & FREE: Timer / Stopwatch -->
+      @if (
+        fiveMin.stage() === 'running' ||
+        fiveMin.stage() === 'paused' ||
+        isFreeMode()
+      ) {
+        <span class="badge" [class.badge-amber]="!isFreeMode()" [class.badge-sage]="isFreeMode()">
+          {{ isFreeMode() ? i18n.t().fiveMin.freeBadge : i18n.t().fiveMin.badge }}
+        </span>
+
+        @if (fiveMin.taskTitle()) {
+          <p class="active-task">{{ fiveMin.taskTitle() }}</p>
+        }
+
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="ring-track" cx="120" cy="120" r="104" />
+            <circle
+              class="ring-progress"
+              cx="120"
+              cy="120"
+              r="104"
+              [attr.stroke-dasharray]="ringCircumference"
+              [attr.stroke-dashoffset]="dashOffset()"
+            />
+          </svg>
+          <div class="ring-center">
+            <span class="timer-digits tabular-nums">{{ fiveMin.formattedTime() }}</span>
+            <span class="timer-caption">
+              {{ isFreeMode() ? i18n.t().fiveMin.freeCaption : i18n.t().fiveMin.title }}
+            </span>
+          </div>
+        </div>
+
+        <div class="controls">
+          @if (isFreeMode()) {
+            <button type="button" class="btn btn-secondary" (click)="onTogglePause()">
+              {{
+                fiveMin.stage() === 'free_running'
+                  ? i18n.t().fiveMin.pauseBtn
+                  : i18n.t().fiveMin.resumeBtn
+              }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary btn-lg primary-ctrl"
+              [disabled]="fiveMin.saving()"
+              (click)="onFinishFree()"
+            >
+              {{ i18n.t().fiveMin.finishFreeBtn }}
+            </button>
+          } @else {
+            <button type="button" class="btn btn-secondary" (click)="onCancel()">
+              {{ i18n.t().fiveMin.cancelBtn }}
+            </button>
+            <button
+              type="button"
+              class="btn btn-amber btn-lg primary-ctrl"
+              (click)="onTogglePause()"
+            >
+              {{
+                fiveMin.stage() === 'running'
+                  ? i18n.t().fiveMin.pauseBtn
+                  : i18n.t().fiveMin.resumeBtn
+              }}
+            </button>
+          }
+        </div>
+
+        @if (!isFreeMode()) {
+          <p class="running-hint">{{ i18n.t().fiveMin.runningCaption }}</p>
+        }
+      }
+
+      <!-- STAGE 3: Decision after 5 minutes -->
+      @if (fiveMin.stage() === 'decision') {
+        <span class="badge badge-amber">{{ i18n.t().fiveMin.decisionBadge }}</span>
+        <h1>{{ i18n.t().fiveMin.decisionTitle }}</h1>
+        <p class="subtitle">{{ i18n.t().fiveMin.decisionSubtitle }}</p>
+
+        @if (fiveMin.taskTitle()) {
+          <p class="active-task">{{ fiveMin.taskTitle() }}</p>
+        }
+
+        <div class="choice-stack">
+          <button
+            type="button"
+            class="choice-card sage"
+            [disabled]="fiveMin.saving()"
+            (click)="onContinuePomodoro()"
+          >
+            <strong>{{ i18n.t().fiveMin.optPomodoroTitle }} →</strong>
+            <span>{{ i18n.t().fiveMin.optPomodoroBody }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="choice-card amber"
+            [disabled]="fiveMin.saving()"
+            (click)="onContinueFree()"
+          >
+            <strong>{{ i18n.t().fiveMin.optFreeTitle }} →</strong>
+            <span>{{ i18n.t().fiveMin.optFreeBody }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="choice-card neutral"
+            [disabled]="fiveMin.saving()"
+            (click)="onStopAndLog()"
+          >
+            <strong>{{ i18n.t().fiveMin.optStopTitle }}</strong>
+            <span>{{ i18n.t().fiveMin.optStopBody }}</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="mini-stats">
+      <span>
+        {{ i18n.t().fiveMin.todayStartedLabel }}:
+        <strong class="tabular-nums">{{ sessionsService.dailySummary().fiveMinStarted }}</strong>
+      </span>
+      <span class="sep">·</span>
+      <span>
+        {{ i18n.t().fiveMin.todayFocusLabel }}:
+        <strong class="tabular-nums">{{ sessionsService.dailySummary().focusedMinutes }}m</strong>
+      </span>
+    </div>
+  </main>
+</div>

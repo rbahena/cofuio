@@ -1,0 +1,180 @@
+<div class="hist-page">
+  <app-workspace-header />
+
+  <main class="container hist-main">
+    <div class="top-row">
+      <a routerLink="/app" class="back-link">← {{ i18n.t().history.backToDashboard }}</a>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        [disabled]="sessionsService.loading()"
+        (click)="onRefresh()"
+      >
+        {{ i18n.t().history.refreshBtn }}
+      </button>
+    </div>
+
+    <div class="hist-head">
+      <h1>{{ i18n.t().history.title }}</h1>
+      <p>{{ i18n.t().history.subtitle }}</p>
+    </div>
+
+    <!-- KPI summary -->
+    <section class="kpi-grid">
+      <article class="card kpi-card">
+        <span class="kpi-label">{{ i18n.t().history.kpiTodayMin }}</span>
+        <strong class="kpi-val tabular-nums sage">{{ formatMinutes(today().focusedMinutes) }}</strong>
+        <span class="kpi-sub tabular-nums">
+          {{ todayCompletedCount() }} {{ i18n.t().history.kpiTodayDone.toLowerCase() }}
+        </span>
+      </article>
+
+      <article class="card kpi-card">
+        <span class="kpi-label">{{ i18n.t().history.kpiWeekTime }}</span>
+        <strong class="kpi-val tabular-nums sage">{{ formatMinutes(weekly().focusedMinutes) }}</strong>
+        <span class="kpi-sub tabular-nums">
+          {{ weekly().completedSessions }} {{ i18n.t().history.kpiWeekDone.toLowerCase() }}
+        </span>
+      </article>
+
+      <article class="card kpi-card">
+        <span class="kpi-label">{{ i18n.t().history.kpiFiveMinRate }}</span>
+        <strong class="kpi-val tabular-nums amber">
+          {{ weekly().fiveMinContinuationRate !== null ? weekly().fiveMinContinuationRate + '%' : '—' }}
+        </strong>
+        <span class="kpi-sub tabular-nums">
+          {{ weekly().fiveMinContinued }} / {{ weekly().fiveMinCompleted }}
+        </span>
+      </article>
+    </section>
+
+    <!-- 7-day bar chart -->
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2>{{ i18n.t().history.chartTitle }}</h2>
+        <span class="chart-unit">{{ i18n.t().history.chartUnit }}</span>
+      </div>
+
+      <div class="bar-grid" role="img" [attr.aria-label]="i18n.t().history.chartTitle">
+        @for (bar of weekly().dailyBars; track bar.dateKey) {
+          <div class="bar-col" [title]="bar.label + ': ' + bar.focusedMinutes + 'm'">
+            <span class="bar-val tabular-nums">
+              {{ bar.focusedMinutes > 0 ? bar.focusedMinutes : '' }}
+            </span>
+            <div class="bar-track">
+              <div
+                class="bar-fill"
+                [class.today]="bar.isToday"
+                [class.empty]="bar.focusedMinutes === 0"
+                [style.height.%]="barHeightPercent(bar.focusedMinutes)"
+              ></div>
+            </div>
+            <span class="bar-lbl" [class.today]="bar.isToday">{{ bar.label }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Recent sessions -->
+    <section class="card list-card">
+      <div class="list-head">
+        <h2>{{ i18n.t().history.recentTitle }}</h2>
+
+        <div class="filter-tabs" role="tablist" aria-label="Session filters">
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === 'all'"
+            [class.active]="filter() === 'all'"
+            (click)="filter.set('all')"
+          >
+            {{ i18n.t().history.filterAll }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === 'pomodoro'"
+            [class.active]="filter() === 'pomodoro'"
+            (click)="filter.set('pomodoro')"
+          >
+            {{ i18n.t().history.filterPomodoro }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === 'five_min_rule'"
+            [class.active]="filter() === 'five_min_rule'"
+            (click)="filter.set('five_min_rule')"
+          >
+            {{ i18n.t().history.filterFiveMin }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === 'free'"
+            [class.active]="filter() === 'free'"
+            (click)="filter.set('free')"
+          >
+            {{ i18n.t().history.filterFree }}
+          </button>
+        </div>
+      </div>
+
+      @if (sessionsService.error()) {
+        <p class="error-text" role="alert">{{ sessionsService.error() }}</p>
+      }
+
+      @if (filteredSessions().length === 0 && !sessionsService.loading()) {
+        <p class="empty-text">{{ i18n.t().history.empty }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="hist-table">
+            <thead>
+              <tr>
+                <th>{{ i18n.t().history.colDate }}</th>
+                <th>{{ i18n.t().history.colTechnique }}</th>
+                <th>{{ i18n.t().history.colTask }}</th>
+                <th class="num">{{ i18n.t().history.colDuration }}</th>
+                <th>{{ i18n.t().history.colStatus }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of filteredSessions(); track s.id) {
+                <tr>
+                  <td class="date-cell tabular-nums">{{ formatDate(s.started_at) }}</td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.badge-sage]="s.session_type === 'pomodoro'"
+                      [class.badge-amber]="s.session_type === 'five_min_rule'"
+                      [class.badge-neutral]="s.session_type === 'free'"
+                    >
+                      {{ techniqueLabel(s.session_type) }}
+                    </span>
+                  </td>
+                  <td class="task-cell" [class.muted]="!s.task_id">{{ taskName(s) }}</td>
+                  <td class="num tabular-nums dur-cell">
+                    {{ formatDurationSec(s.actual_duration_sec) }}
+                  </td>
+                  <td>
+                    <span
+                      class="status-text"
+                      [class.done]="s.status === 'completed'"
+                    >
+                      {{ statusLabel(s) }}
+                    </span>
+                    @if (s.session_type === 'five_min_rule' && s.status === 'completed' && s.continued_after !== null) {
+                      <span class="cont-tag">
+                        · {{ s.continued_after ? i18n.t().history.continuedTag : i18n.t().history.stoppedTag }}
+                      </span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </main>
+</div>
