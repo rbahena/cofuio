@@ -1,5 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
+import { logDevError } from '../errors/log-dev-error';
+import { I18nService } from '../i18n/i18n.service';
 import { SupabaseService } from '../supabase/supabase.service';
 import { Task } from '../models/database.types';
 
@@ -12,6 +14,7 @@ export interface TaskResult {
 export class TasksService {
   private readonly supabase = inject(SupabaseService);
   private readonly auth = inject(AuthService);
+  private readonly i18n = inject(I18nService);
 
   readonly tasks = signal<Task[]>([]);
   readonly loading = signal(false);
@@ -60,7 +63,8 @@ export class TasksService {
         .limit(50);
 
       if (error) {
-        this.error.set(error.message);
+        logDevError('tasks:load', error.message);
+        this.error.set(this.i18n.t().auth.genericError);
         return;
       }
 
@@ -94,7 +98,8 @@ export class TasksService {
       .single();
 
     if (error) {
-      return { error: error.message };
+      logDevError('tasks:mutation', error.message);
+      return { error: this.i18n.t().auth.genericError };
     }
 
     const created = data as Task;
@@ -122,7 +127,8 @@ export class TasksService {
       .single();
 
     if (error) {
-      return { error: error.message };
+      logDevError('tasks:mutation', error.message);
+      return { error: this.i18n.t().auth.genericError };
     }
 
     const updated = data as Task;
@@ -149,7 +155,8 @@ export class TasksService {
       .single();
 
     if (error) {
-      return { error: error.message };
+      logDevError('tasks:mutation', error.message);
+      return { error: this.i18n.t().auth.genericError };
     }
 
     const updated = data as Task;
@@ -165,7 +172,8 @@ export class TasksService {
 
     const { error } = await client.from('tasks').delete().eq('id', taskId);
     if (error) {
-      return { error: error.message };
+      logDevError('tasks:mutation', error.message);
+      return { error: this.i18n.t().auth.genericError };
     }
 
     this.tasks.update((list) => list.filter((t) => t.id !== taskId));

@@ -1,5 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
+import { logDevError } from '../errors/log-dev-error';
+import { I18nService } from '../i18n/i18n.service';
 import { SupabaseService } from '../supabase/supabase.service';
 import { UserDataService } from '../user/user-data.service';
 import { DailySummary, FocusSession, SessionStatus, SessionType } from '../models/database.types';
@@ -42,6 +44,7 @@ export class SessionsService {
   private readonly supabase = inject(SupabaseService);
   private readonly auth = inject(AuthService);
   private readonly userData = inject(UserDataService);
+  private readonly i18n = inject(I18nService);
 
   readonly recentSessions = signal<FocusSession[]>([]);
   readonly loading = signal(false);
@@ -181,7 +184,8 @@ export class SessionsService {
         .limit(200);
 
       if (error) {
-        this.error.set(error.message);
+        logDevError('sessions:load', error.message);
+        this.error.set(this.i18n.t().auth.genericError);
         return;
       }
 
@@ -220,7 +224,8 @@ export class SessionsService {
       .single();
 
     if (error) {
-      return { data: null, error: error.message };
+      logDevError('sessions:record', error.message);
+      return { data: null, error: this.i18n.t().auth.genericError };
     }
 
     const created = data as FocusSession;

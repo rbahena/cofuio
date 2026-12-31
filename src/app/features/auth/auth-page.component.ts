@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
+import { logDevError } from '../../core/errors/log-dev-error';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-toggle.component';
@@ -55,8 +56,13 @@ export class AuthPageComponent implements OnInit {
     const email = this.email().trim();
     const password = this.password();
 
-    if (!email || !email.includes('@') || password.length < 6) {
-      this.errorMessage.set(this.i18n.t().auth.validationError);
+    if (this.mode() === 'register') {
+      if (!email || !email.includes('@') || password.length < 8 || password.length > 128) {
+        this.errorMessage.set(this.i18n.t().auth.validationError);
+        return;
+      }
+    } else if (!email || !email.includes('@') || !password) {
+      this.errorMessage.set(this.i18n.t().auth.loginValidationError);
       return;
     }
 
@@ -122,7 +128,7 @@ export class AuthPageComponent implements OnInit {
     const password = this.password();
     const confirm = this.confirmPassword();
 
-    if (password.length < 6) {
+    if (password.length < 8 || password.length > 128) {
       this.errorMessage.set(this.i18n.t().auth.resetPasswordLengthError);
       return;
     }
@@ -155,9 +161,28 @@ export class AuthPageComponent implements OnInit {
   }
 
   private mapError(error: string): string {
+    const a = this.i18n.t().auth;
     if (error === 'SUPABASE_NOT_CONFIGURED') {
-      return this.i18n.t().auth.configNoticeBody;
+      return a.configNoticeBody;
     }
-    return error || this.i18n.t().auth.genericError;
+
+    logDevError('auth', error);
+
+    if (/invalid login credentials/i.test(error)) {
+      return a.invalidCredentialsError;
+    }
+    if (/user already registered|already exists/i.test(error)) {
+      return a.registerGenericError;
+    }
+    if (/rate limit|too many requests|for security purposes/i.test(error)) {
+      return a.rateLimitError;
+    }
+    if (/email not confirmed/i.test(error)) {
+      return a.emailNotConfirmedError;
+    }
+    if (/same password|different from the old/i.test(error)) {
+      return a.samePasswordError;
+    }
+    return a.genericError;
   }
 }

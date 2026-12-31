@@ -15,6 +15,7 @@ export class AuthService {
   readonly user = computed<User | null>(() => this.session()?.user ?? null);
   readonly isAuthenticated = computed(() => Boolean(this.user()));
   readonly isPasswordRecovery = signal(false);
+  readonly initialized = signal(false);
   readonly isConfigured = this.supabase.isConfigured;
 
   private readonly readyPromise: Promise<void>;
@@ -30,6 +31,7 @@ export class AuthService {
   private async initSession(): Promise<void> {
     const client = this.supabase.client;
     if (!client) {
+      this.initialized.set(true);
       return;
     }
 
@@ -44,6 +46,7 @@ export class AuthService {
 
     const { data } = await client.auth.getSession();
     this.session.set(data.session ?? null);
+    this.initialized.set(true);
   }
 
   async signInWithEmail(email: string, password: string): Promise<AuthResult> {
@@ -122,11 +125,19 @@ export class AuthService {
 
   async signOut(): Promise<void> {
     const client = this.supabase.client;
-    if (!client) {
-      return;
+    if (client) {
+      await client.auth.signOut();
     }
-    await client.auth.signOut();
     this.session.set(null);
     this.isPasswordRecovery.set(false);
+    this.clearUserLocalState();
+  }
+
+  private clearUserLocalState(): void {
+    if (typeof localStorage === 'undefined') {
+      return;
+    }
+    localStorage.removeItem('cofuio_pomodoro_state');
+    localStorage.removeItem('cofuio_five_min_state');
   }
 }

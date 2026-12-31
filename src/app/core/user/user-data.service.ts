@@ -1,5 +1,6 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
+import { logDevError } from '../errors/log-dev-error';
 import { I18nService } from '../i18n/i18n.service';
 import { SupabaseService } from '../supabase/supabase.service';
 import {
@@ -67,11 +68,13 @@ export class UserDataService {
       ]);
 
       if (profileRes.error) {
-        this.error.set(profileRes.error.message);
+        logDevError('user-data:load-profile', profileRes.error.message);
+        this.error.set(this.i18n.t().settings.saveError);
         return;
       }
       if (prefsRes.error) {
-        this.error.set(prefsRes.error.message);
+        logDevError('user-data:load-preferences', prefsRes.error.message);
+        this.error.set(this.i18n.t().settings.saveError);
         return;
       }
 
@@ -124,7 +127,8 @@ export class UserDataService {
       .single();
 
     if (error) {
-      return { error: error.message };
+      logDevError('user-data:update', error.message);
+      return { error: this.i18n.t().settings.saveError };
     }
 
     this.profile.set(data as Profile);
@@ -146,7 +150,8 @@ export class UserDataService {
       .single();
 
     if (error) {
-      return { error: error.message };
+      logDevError('user-data:update', error.message);
+      return { error: this.i18n.t().settings.saveError };
     }
 
     const updated = data as UserPreferences;

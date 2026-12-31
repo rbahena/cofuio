@@ -2,6 +2,11 @@
   RewriteEngine On
   RewriteBase /
 
+  # Force HTTPS in production (skip localhost/127.0.0.1)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
   # Keep existing files and directories untouched
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -10,3 +15,27 @@
   # SPA fallback for Angular client-side routes
   RewriteRule ^ index.html [L]
 </IfModule>
+
+<IfModule mod_headers.c>
+  # Prevent clickjacking
+  Header always set X-Frame-Options "DENY"
+
+  # Prevent MIME type sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Limit referrer information sent to external sites
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Restrict unused browser hardware/APIs
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # Force HTTPS for 1 year once SSL is active on Hostinger
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Content Security Policy: strict scripts (no unsafe-inline/unsafe-eval),
+  # allowing Angular component styles, Google Fonts, Supabase APIs, and Google OAuth avatars.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes

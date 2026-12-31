@@ -116,9 +116,14 @@
               type="password"
               name="password"
               required
-              minlength="6"
+              [attr.minlength]="mode() === 'register' ? 8 : null"
+              maxlength="128"
               [attr.autocomplete]="mode() === 'register' ? 'new-password' : 'current-password'"
-              [placeholder]="i18n.t().auth.passwordPlaceholder"
+              [placeholder]="
+                mode() === 'register'
+                  ? i18n.t().auth.passwordPlaceholder
+                  : i18n.t().auth.loginPasswordPlaceholder
+              "
               [ngModel]="password()"
               (ngModelChange)="password.set($event)"
             />
@@ -203,7 +208,8 @@
                 type="password"
                 name="newPassword"
                 required
-                minlength="6"
+                minlength="8"
+                maxlength="128"
                 autocomplete="new-password"
                 [placeholder]="i18n.t().auth.passwordPlaceholder"
                 [ngModel]="password()"
@@ -218,7 +224,8 @@
                 type="password"
                 name="confirmPassword"
                 required
-                minlength="6"
+                minlength="8"
+                maxlength="128"
                 autocomplete="new-password"
                 [placeholder]="i18n.t().auth.confirmPasswordPlaceholder"
                 [ngModel]="confirmPassword()"

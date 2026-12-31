@@ -20,30 +20,31 @@ create table if not exists public.profiles (
   -- ON DELETE CASCADE borra el perfil automáticamente si el usuario elimina su cuenta.
   user_id uuid primary key references auth.users(id) on delete cascade,
 
-  -- Nombre corto o visible para saludar en la interfaz (ej. "Alex").
-  display_name text,
+  -- Nombre corto o visible para saludar en la interfaz (ej. "Alex", máx. 80 caracteres).
+  display_name text check (display_name is null or char_length(display_name) <= 80),
 
-  -- Nombre completo del usuario (opcional, ej. desde Google OAuth o perfil).
-  full_name text,
+  -- Nombre completo del usuario (opcional, máx. 120 caracteres).
+  full_name text check (full_name is null or char_length(full_name) <= 120),
 
   -- Nombre de usuario único opcional (3 a 30 caracteres: minúsculas, números y guion bajo).
   username text unique check (username is null or username ~ '^[a-z0-9_]{3,30}$'),
 
-  -- URL de foto de perfil (puede venir de Google OAuth o actualizarse después).
-  avatar_url text,
+  -- URL de foto de perfil (solo http/https y máx. 500 caracteres).
+  avatar_url text check (avatar_url is null or (char_length(avatar_url) <= 500 and avatar_url ~ '^https?://')),
 
   -- Biografía o descripción breve del usuario (máximo 280 caracteres).
   bio text check (bio is null or char_length(bio) <= 280),
 
-  -- País del usuario (opcional).
-  country text,
+  -- País del usuario (opcional, máx. 80 caracteres).
+  country text check (country is null or char_length(country) <= 80),
 
-  -- Zona horaria IANA (ej. 'America/Mexico_City') útil para resúmenes diarios exactos.
-  timezone text,
+  -- Zona horaria IANA (ej. 'America/Mexico_City', máx. 64 caracteres) para resúmenes diarios exactos.
+  timezone text check (timezone is null or char_length(timezone) <= 64),
 
   -- Enlaces a redes sociales en formato JSON flexible (ej. {"github": "...", "x": "...", "linkedin": "..."}).
-  -- El CHECK asegura que siempre sea un objeto JSON y no un arreglo o texto suelto.
-  social_links jsonb not null default '{}'::jsonb check (jsonb_typeof(social_links) = 'object'),
+  -- El CHECK asegura que sea un objeto JSON y que no exceda 4 KB para evitar abuso de almacenamiento.
+  social_links jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(social_links) = 'object' and octet_length(social_links::text) <= 4096),
 
   -- Fecha y hora de creación del perfil.
   created_at timestamptz not null default now(),
@@ -171,14 +172,14 @@ create table if not exists public.focus_sessions (
   -- Técnica usada: 'pomodoro', 'five_min_rule' o 'free' (tiempo libre al continuar).
   session_type text not null check (session_type in ('pomodoro', 'five_min_rule', 'free')),
 
-  -- Duración planeada en segundos (permite 0 para sesiones libres sin límite fijo).
-  target_duration_sec integer not null check (target_duration_sec >= 0),
+  -- Duración planeada en segundos (0 para sesiones libres; techo de 24 h para evitar valores abusivos).
+  target_duration_sec integer not null check (target_duration_sec between 0 and 86400),
 
-  -- Tiempo real enfocado en segundos (no permite negativos).
-  actual_duration_sec integer not null check (actual_duration_sec >= 0),
+  -- Tiempo real enfocado en segundos (0 a 24 h).
+  actual_duration_sec integer not null check (actual_duration_sec between 0 and 86400),
 
-  -- Tiempo total que la sesión estuvo en pausa en segundos (útil para medir enfoque neto).
-  paused_duration_sec integer not null default 0 check (paused_duration_sec >= 0),
+  -- Tiempo total que la sesión estuvo en pausa en segundos (0 a 24 h).
+  paused_duration_sec integer not null default 0 check (paused_duration_sec between 0 and 86400),
 
   -- Estado final de la sesión: 'completed' (completada) o 'cancelled' (cancelada).
   status text not null check (status in ('completed', 'cancelled')),
@@ -187,15 +188,17 @@ create table if not exists public.focus_sessions (
   -- false si decidió detenerse (null para otros tipos de sesión).
   continued_after boolean,
 
-  -- Zona horaria IANA del usuario al momento de iniciar la sesión (ej. 'America/Mexico_City').
+  -- Zona horaria IANA del usuario al momento de iniciar la sesión (ej. 'America/Mexico_City', máx. 64).
   -- Permite analizar horas/días más productivos sin distorsión por UTC ni por viajes posteriores.
-  timezone text,
+  timezone text check (timezone is null or char_length(timezone) <= 64),
 
   -- Fecha y hora exacta en que inició la sesión.
   started_at timestamptz not null default now(),
 
-  -- Fecha y hora exacta en que terminó o se canceló la sesión.
-  ended_at timestamptz
+  -- Fecha y hora exacta en que terminó o se canceló la sesión (no puede ser anterior al inicio).
+  ended_at timestamptz,
+
+  constraint chk_focus_sessions_ended_after_start check (ended_at is null or ended_at >= started_at)
 );
 
 comment on table public.focus_sessions is 'Historial de sesiones de Pomodoro, Regla de los 5 minutos y continuación libre.';
@@ -248,20 +251,33 @@ set search_path = public
 as $$
 declare
   v_full_name text;
+  v_avatar_url text;
 begin
-  -- Obtiene el nombre completo desde metadatos de OAuth si existe.
-  v_full_name := coalesce(
-    new.raw_user_meta_data->>'full_name',
-    new.raw_user_meta_data->>'name'
+  -- Obtiene el nombre completo desde metadatos de OAuth si existe y lo recorta al límite de columna.
+  v_full_name := left(
+    coalesce(
+      new.raw_user_meta_data->>'full_name',
+      new.raw_user_meta_data->>'name'
+    ),
+    120
   );
+
+  -- Acepta únicamente URLs http/https de hasta 500 caracteres para evitar fallos o esquemas peligrosos.
+  v_avatar_url := coalesce(
+    new.raw_user_meta_data->>'avatar_url',
+    new.raw_user_meta_data->>'picture'
+  );
+  if v_avatar_url is not null and (char_length(v_avatar_url) > 500 or v_avatar_url !~ '^https?://') then
+    v_avatar_url := null;
+  end if;
 
   -- Inserta el perfil inicial del usuario (nombre visible, nombre completo y avatar si viene de OAuth).
   insert into public.profiles (user_id, display_name, full_name, avatar_url)
   values (
     new.id,
-    coalesce(v_full_name, split_part(new.email, '@', 1)),
+    left(coalesce(v_full_name, split_part(new.email, '@', 1)), 80),
     v_full_name,
-    coalesce(new.raw_user_meta_data->>'avatar_url', new.raw_user_meta_data->>'picture')
+    v_avatar_url
   )
   on conflict (user_id) do nothing;
 
@@ -338,10 +354,25 @@ create policy "Users manage own tasks"
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
--- Política para focus_sessions: cada usuario solo puede gestionar su propio historial.
+-- Política para focus_sessions:
+-- además de validar que la sesión pertenezca al usuario (auth.uid() = user_id),
+-- WITH CHECK impide vincular un task_id perteneciente a otro usuario.
+-- Si task_id no es null, exige que exista en public.tasks y sea del mismo dueño.
+-- Al validarse en RLS antes de la llave foránea, tampoco revela si un UUID ajeno existe.
 drop policy if exists "Users manage own focus sessions" on public.focus_sessions;
 create policy "Users manage own focus sessions"
   on public.focus_sessions
   for all
   using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  with check (
+    auth.uid() = user_id
+    and (
+      task_id is null
+      or exists (
+        select 1
+        from public.tasks t
+        where t.id = task_id
+          and t.user_id = auth.uid()
+      )
+    )
+  );

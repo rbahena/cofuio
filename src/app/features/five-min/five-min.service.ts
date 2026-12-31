@@ -113,11 +113,12 @@ export class FiveMinService {
       }
     });
 
-    // Clear active state on sign-out.
+    // Clear active and persisted state on sign-out (wait for initial session check).
     effect(() => {
-      const user = this.auth.user();
-      if (!user && this.stage() !== 'setup') {
+      if (this.auth.initialized() && !this.auth.user()) {
         this.resetInternal();
+        this.statusMessage.set(null);
+        this.saveError.set(null);
       }
     });
   }

@@ -103,16 +103,17 @@ export class PomodoroService {
       }
     });
 
-    // Clear active timer state on sign-out.
+    // Clear active and persisted timer state on sign-out (wait for initial session check).
     effect(() => {
-      const user = this.auth.user();
-      if (!user && this.status() !== 'idle') {
+      if (this.auth.initialized() && !this.auth.user()) {
         this.stopTicking();
         this.clearStorage();
         this.phase.set('focus');
         this.status.set('idle');
         this.completedFocusCycles.set(0);
         this.selectedTaskId.set(null);
+        this.statusMessage.set(null);
+        this.saveError.set(null);
         this.endAtMs = null;
         this.sessionStartedAtMs = null;
         this.pausedAtMs = null;

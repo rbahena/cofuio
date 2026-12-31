@@ -92,14 +92,14 @@ Guarda los **datos personales y de perfil** de cada usuario, separados de la con
 | Columna | Tipo | Restricciones / Default | Descripción |
 | --- | --- | --- | --- |
 | `user_id` | `uuid` | `PK`, `FK -> auth.users(id) ON DELETE CASCADE` | ID del usuario; si elimina su cuenta, se borra su perfil. |
-| `display_name` | `text` | nullable | Nombre corto visible en la interfaz (inicializado desde OAuth o prefijo del correo). |
-| `full_name` | `text` | nullable | Nombre completo opcional del usuario. |
+| `display_name` | `text` | nullable, `CHECK (<= 80 chars)` | Nombre corto visible en la interfaz (inicializado desde OAuth o prefijo del correo). |
+| `full_name` | `text` | nullable, `CHECK (<= 120 chars)` | Nombre completo opcional del usuario. |
 | `username` | `text` | `UNIQUE`, nullable, `CHECK (^[a-z0-9_]{3,30}$)` | Handle único opcional en minúsculas, números y guion bajo. |
-| `avatar_url` | `text` | nullable | URL de foto de perfil (tomada de Google OAuth si está disponible). |
+| `avatar_url` | `text` | nullable, `CHECK (<= 500, ^https?://)` | URL de foto de perfil (tomada de Google OAuth si es válida). |
 | `bio` | `text` | nullable, `CHECK (<= 280 chars)` | Descripción corta del perfil. |
-| `country` | `text` | nullable | País opcional del usuario. |
-| `timezone` | `text` | nullable | Zona horaria IANA (ej. `America/Mexico_City`) para cálculos diarios exactos. |
-| `social_links` | `jsonb` | `NOT NULL`, default `'{}'::jsonb`, `CHECK (object)` | Redes sociales en formato JSON flexible (ej. `{"github": "...", "x": "...", "linkedin": "..."}`). |
+| `country` | `text` | nullable, `CHECK (<= 80 chars)` | País opcional del usuario. |
+| `timezone` | `text` | nullable, `CHECK (<= 64 chars)` | Zona horaria IANA (ej. `America/Mexico_City`) para cálculos diarios exactos. |
+| `social_links` | `jsonb` | `NOT NULL`, default `'{}'::jsonb`, `CHECK (object, <= 4096 bytes)` | Redes sociales en formato JSON flexible (ej. `{"github": "...", "x": "...", "linkedin": "..."}`). |
 | `created_at` | `timestamptz` | `NOT NULL`, default `now()` | Fecha de creación del perfil. |
 | `updated_at` | `timestamptz` | `NOT NULL`, default `now()` | Última actualización (mantenida por `trg_profiles_updated_at`). |
 
@@ -141,14 +141,14 @@ Historial de sesiones de enfoque completadas o canceladas (Pomodoro, Regla de lo
 | `user_id` | `uuid` | `NOT NULL`, `FK -> auth.users(id) ON DELETE CASCADE` | Propietario de la sesión. |
 | `task_id` | `uuid` | nullable, `FK -> public.tasks(id) ON DELETE SET NULL` | Tarea opcional; si se borra la tarea, se conserva el historial con `task_id = null`. |
 | `session_type` | `text` | `NOT NULL`, `CHECK ('pomodoro', 'five_min_rule', 'free')` | Técnica utilizada en la sesión. |
-| `target_duration_sec` | `integer` | `NOT NULL`, `CHECK (>= 0)` | Duración objetivo en segundos (`0` permitido para sesiones libres). |
-| `actual_duration_sec` | `integer` | `NOT NULL`, `CHECK (>= 0)` | Duración real enfocada en segundos. |
-| `paused_duration_sec` | `integer` | `NOT NULL`, default `0`, `CHECK (>= 0)` | Segundos acumulados en pausa durante la sesión. |
+| `target_duration_sec` | `integer` | `NOT NULL`, `CHECK (0..86400)` | Duración objetivo en segundos (`0` permitido para sesiones libres; máx. 24 h). |
+| `actual_duration_sec` | `integer` | `NOT NULL`, `CHECK (0..86400)` | Duración real enfocada en segundos (máx. 24 h). |
+| `paused_duration_sec` | `integer` | `NOT NULL`, default `0`, `CHECK (0..86400)` | Segundos acumulados en pausa durante la sesión (máx. 24 h). |
 | `status` | `text` | `NOT NULL`, `CHECK ('completed', 'cancelled')` | Resultado final de la sesión. |
 | `continued_after` | `boolean` | nullable | Específico de `five_min_rule`: `true` si continuó enfocándose tras los 5 min, `false` si se detuvo. |
-| `timezone` | `text` | nullable | Snapshot de la zona horaria IANA al iniciar la sesión (ej. `America/Mexico_City`), para analíticas locales exactas por hora/día/semana/mes. |
+| `timezone` | `text` | nullable, `CHECK (<= 64 chars)` | Snapshot de la zona horaria IANA al iniciar la sesión (ej. `America/Mexico_City`), para analíticas locales exactas por hora/día/semana/mes. |
 | `started_at` | `timestamptz` | `NOT NULL`, default `now()` | Marca de tiempo de inicio (UTC). |
-| `ended_at` | `timestamptz` | nullable | Marca de tiempo de finalización o cancelación. |
+| `ended_at` | `timestamptz` | nullable, `CHECK (ended_at >= started_at)` | Marca de tiempo de finalización o cancelación (no anterior al inicio). |
 
 ---
 
@@ -189,7 +189,7 @@ Las cuatro tablas tienen **RLS habilitado**, lo que impide que un usuario lea o 
 | `public.profiles` | `Users manage own profile` | `ALL` | `auth.uid() = user_id` | `auth.uid() = user_id` | Cada usuario solo ve, crea, edita o borra su propio perfil personal. |
 | `public.user_preferences` | `Users manage own preferences` | `ALL` | `auth.uid() = user_id` | `auth.uid() = user_id` | Cada usuario solo ve, crea, actualiza o borra sus propias preferencias. |
 | `public.tasks` | `Users manage own tasks` | `ALL` | `auth.uid() = user_id` | `auth.uid() = user_id` | Aislamiento estricto: cada usuario solo gestiona sus propias tareas. |
-| `public.focus_sessions` | `Users manage own focus sessions` | `ALL` | `auth.uid() = user_id` | `auth.uid() = user_id` | Cada usuario solo consulta, registra, edita o elimina sus propias sesiones. |
+| `public.focus_sessions` | `Users manage own focus sessions` | `ALL` | `auth.uid() = user_id` | `auth.uid() = user_id` **y** (`task_id is null` o la tarea existe y pertenece a `auth.uid()`) | Evita sesiones ajenas **y** bloquea referencias cruzadas de `task_id` (sin revelar si un UUID de otro usuario existe). |
 
 ---
 
@@ -219,3 +219,5 @@ Las tablas serán **100% aditivas** cuando se lance esta fase:
 | 2026-12-29 | Creación inicial V1: `user_preferences`, `tasks`, `focus_sessions`, 2 índices, 2 funciones, 2 triggers, RLS y comentarios SQL. | `supabase/schema.sql` |
 | 2026-12-29 | Separación de `public.profiles` (datos personales, avatar, bio, zona horaria y `social_links jsonb`) desde `user_preferences`, con `trg_profiles_updated_at`, RLS y creación automática en `handle_new_user()`. | `supabase/schema.sql`, `docs/database.md` |
 | 2026-12-29 | Se agregaron `paused_duration_sec` y `timezone` a `focus_sessions` y se documentó el diseño futuro de analíticas y logros/insignias. | `supabase/schema.sql`, `docs/database.md` |
+| 2026-12-30 | Seguridad #1: endurecimiento de política RLS en `focus_sessions` para impedir vincular `task_id` de otro usuario. | `supabase/schema.sql`, `docs/database.md` |
+| 2026-12-30 | Seguridad #4: límites de longitud/tamaño y validación de `avatar_url` en `profiles`, techo de 24 h y `ended_at >= started_at` en `focus_sessions`, y saneo en `handle_new_user()`. | `supabase/schema.sql`, `docs/database.md` |
